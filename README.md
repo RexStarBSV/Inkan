@@ -1,3 +1,5 @@
+<p align="center"><img src="examples/seals/inkan.png" width="140" alt="Inkan logo: the Inkan seal of the word Inkan"></p>
+
 # Inkan
 
 An **Inkan** is a short code and a small picture, called a seal, computed from a piece of data such
