@@ -31,8 +31,9 @@ designation document is now parsed and held to the others:
     LICENSE's Additional Use Grant says sidecar records are not the Licensed Work, so the
     Licensor's own must not fall through to BSL either;
   * no font file falls through to BSL, and no embedded font still uses the Reserved Font Name;
-  * the mark (LicenseRef-Inkan-Mark) and the embedded font (OFL-1.1) are carved out of the Apache
-    pages as SPDX snippets that contain all of that material, and nothing outside them;
+  * the embedded font (OFL-1.1) is carved out of the Apache pages as an SPDX snippet that contains
+    all of that material, and nothing outside it; the pages carry the Inkan seal logo once and never
+    the reserved mark (LicenseRef-Inkan-Mark), which stays in its source artwork only;
   * LICENSE's Licensed Work parameter excludes every designation document by name.
 
     python3 tools/check_licence_map.py          # exit 1 on any disagreement
@@ -235,13 +236,13 @@ def check_complete(covered: set[str], fail: list[str]) -> dict:
             fail.append(f"{rel}: the OFL-1.1 snippet does not reproduce IBM's notice and the full "
                         f"licence text from LICENSE-FONTS, which OFL condition 2 requires of every "
                         f"copy of the font")
-        if len(mark) != 1 or "<svg" not in mark[0]:
-            fail.append(f"{rel}: expected one LicenseRef-Inkan-Mark SPDX snippet holding the mark, "
-                        f"found {len(mark)}")
+        if mark or "<svg" in text:
+            fail.append(f"{rel}: the reserved Inkan mark (LicenseRef-Inkan-Mark, LICENSE-MARK) is embedded; "
+                        f"a distributed page carries the Inkan seal logo instead, never the mark")
+        if len(re.findall(r'<img class="logo"[^>]*src="data:image/png;base64,', outside)) != 1:
+            fail.append(f"{rel}: expected exactly one logo, the Inkan seal of the word Inkan as a PNG")
         if "data:font/" in outside:
             fail.append(f"{rel}: embedded font data outside the OFL-1.1 snippet would read as Apache-2.0")
-        if 'class="mark"><svg' in outside or 'class="mark"><svg' in text:
-            fail.append(f"{rel}: the mark is embedded outside its LicenseRef-Inkan-Mark snippet")
         for decl in re.findall(r"font-family\s*:\s*([^;}]+)", text) + re.findall(r"font:[^;}]*", text):
             if RESERVED_FONT_NAME in decl:
                 fail.append(f"{rel}: CSS still names the Reserved Font Name: {decl.strip()[:60]}")
@@ -379,7 +380,7 @@ def main() -> int:
           f"{sum(1 for c in covered if c.startswith('kotlin'))} kt); "
           f"{len(MUST_NOT_BE_APACHE)} held under BSL; manifests and mirrors agree; "
           f"{stats.get('designated', 0)} files designated exactly once, "
-          f"{stats.get('marks', 0)} mark file(s), font and mark carved out of "
+          f"{stats.get('marks', 0)} mark file(s), font carved out of and seal logo in "
           f"{stats.get('pages', 0)} page(s)")
     return 0
 

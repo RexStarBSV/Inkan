@@ -23,7 +23,7 @@ reference implementations; [The standard](#the-standard) explains how the two te
   <tr>
     <td align="center"><img src="examples/seals/address.png" width="140" alt="The Inkan seal of a payment address"><br><b>Payment address</b><br><sub>a BSV address, kind <code>address</code></sub><br><code>ik112cf1aaca7ef5079</code></td>
     <td align="center"><img src="examples/seals/identity.png" width="140" alt="The Inkan seal of an identity key"><br><b>Identity key</b><br><sub>a public key, kind <code>identity</code></sub><br><code>ik143fa06e1de2c970b</code></td>
-    <td align="center"><img src="web/inkan-verify.html.inkan.png" width="140" alt="The Inkan seal of this repository's verifier page"><br><b>This verifier page</b><br><sub>its SHA-256, kind <code>code</code></sub><br><code>ik111cba4184c83fd5d7</code></td>
+    <td align="center"><img src="web/inkan-verify.html.inkan.png" width="140" alt="The Inkan seal of this repository's verifier page"><br><b>This verifier page</b><br><sub>its SHA-256, kind <code>code</code></sub><br><code>ik1cf7f13ceadda71ac</code></td>
   </tr>
 </table>
 
@@ -41,7 +41,7 @@ so what tells their seals apart comes from the data alone.
 | Inkan | `Inkan` | (generic) | `ik12f16016e5dd60785570b64c1438c213b1467d0f9a085727fe78391484ad586e2` |
 | Payment address | `1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2` | `address` | `ik112cf1aaca7ef50793d990e94c9ae889af6f9e8fdfc28b2f9a72d4028bde05dcd` |
 | Identity key | `031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f` | `identity` | `ik143fa06e1de2c970bee94cb96cc269d3831d76fa80f5f8ce5cf68f5b9acf723e7` |
-| This verifier page | `59e30a07f86d1837f301baa43ceddbacc985d12eb9d9aa7d69bd2351253a02b0` | `code` | `ik111cba4184c83fd5d7b3dd52755d1b155c297b4e19706595c77b93267d4c2b5db` |
+| This verifier page | `07dbca195a3b6ee93d30e4c04270f9f61509cf2cefda3c2f24517e555c2e9fd0` | `code` | `ik1cf7f13ceadda71ac58c5a096004d6f3a2b2f30eb2456cdd68272945da3982ede` |
 
 In the verifier, enter the data, choose the kind ("(generic)" is the empty default kind) and
 compare the code; or download a seal image and choose it under "Seal image to compare". The
@@ -129,10 +129,10 @@ values describe `inkan-verify.html` as published in this release, Inkan Standard
 
 | | |
 |---|---|
-| File size | 409,308 bytes |
-| SHA-256 | `59e30a07f86d1837f301baa43ceddbacc985d12eb9d9aa7d69bd2351253a02b0` |
-| Adopter fingerprint (adopter `inkan`, version 1) | `1ce8b5898928f7f98cbca3f56da9db4fec0eef8453097c1a801382ebc6f4e759` |
-| `ik1` code | `ik111cba4184c83fd5d7b3dd52755d1b155c297b4e19706595c77b93267d4c2b5db` |
+| File size | 410,709 bytes |
+| SHA-256 | `07dbca195a3b6ee93d30e4c04270f9f61509cf2cefda3c2f24517e555c2e9fd0` |
+| Adopter fingerprint (adopter `inkan`, version 1) | `4465905fd1e95bf2d7f4c123c29fbda8c4441c43058136b576086c1045ec273c` |
+| `ik1` code | `ik1cf7f13ceadda71ac58c5a096004d6f3a2b2f30eb2456cdd68272945da3982ede` |
 
 **With your computer's own tools.** This is the strongest check, because it does not rely on the
 file you are checking. Compute the file's SHA-256 and compare it with the value above:
@@ -205,7 +205,7 @@ python3 -m inkan_standard.verify seal --data 1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2 
 python3 -m inkan_standard.verify seal --data 1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2 --kind address --seal shown.png
 # a file against its publisher's fingerprint (here, a downloaded verifier page against its own record)
 python3 -m inkan_standard.verify fingerprint --payload @inkan-verify.html --adopter inkan --version 1 \
-    --expect 1ce8b5898928f7f98cbca3f56da9db4fec0eef8453097c1a801382ebc6f4e759
+    --expect 4465905fd1e95bf2d7f4c123c29fbda8c4441c43058136b576086c1045ec273c
 # a warrant canary: the record exactly as published, and the key and signature as plain hex
 python3 -m inkan_standard.verify canary --record @canary.json --sig <hex> --pubkey <hex>
 ```

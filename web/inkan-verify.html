@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Inkan Generator & Verifier — the reference verification surface for BRC-145.
+  Inkan Generator & Verifier: the reference verification surface for BRC-145.
   Source, licence documents and this page's published values: https://github.com/RexStarBSV/Inkan
 
   SPDX-License-Identifier: Apache-2.0
@@ -12,16 +12,14 @@
   inscribe it. It is designed to be a single self-contained file precisely so that it can outlive
   the site it came from.
 
-  Two parts of it are NOT covered by this page's Apache-2.0 grant, and each is marked in place as an
-  SPDX snippet:
-  - the embedded font, Inkan Sans: a Modified Version of IBM Plex Sans (subset, and renamed because
-    "Plex" is a Reserved Font Name), Copyright 2017 IBM Corp., under the SIL Open Font License 1.1
-    (http://scripts.sil.org/OFL; the full licence text is reproduced with the font data below).
-    It is IBM's work, not endorsed by IBM.
-  - the Inkan mark, the seal-ring logo at the top of the page: (c) 2026 RexStarBSV, all rights
-    reserved, licensed by nothing here (see LICENSE-MARK in the repository above). You may pass
-    this page on unmodified with the mark in it; a changed page must remove the mark or replace it
-    with your own.
+  One part of it is NOT covered by this page's Apache-2.0 grant, and it is marked in place as an
+  SPDX snippet: the embedded font, Inkan Sans, a Modified Version of IBM Plex Sans (subset, and
+  renamed because "Plex" is a Reserved Font Name), Copyright 2017 IBM Corp., under the SIL Open Font
+  License 1.1 (http://scripts.sil.org/OFL; the full licence text is reproduced with the font data
+  below). It is IBM's work, not endorsed by IBM.
+
+  The logo at the top of the page is the Inkan seal of the word "Inkan" (default kind), which anyone
+  can recompute with this page; it is covered by the page's grant like the rest of it.
 
   The wider Inkan repository is multi-licence and most of it is NOT Apache-2.0; its NOTICE and
   LICENSING.md give the full map.
@@ -148,8 +146,7 @@ body{margin:0;background:var(--bg);color:var(--ink);padding:40px 18px 80px;
 h1{font-size:clamp(24px,4vw,32px);margin:10px 0 0;letter-spacing:-.02em}
 .dek{color:var(--dim);max-width:60ch;margin-top:8px}
 .lockup{display:flex;align-items:center;gap:16px}
-.mark{display:block;width:64px;height:64px;flex:0 0 64px}
-.mark svg{display:block;width:100%;height:100%}
+.logo{display:block;width:64px;height:64px;flex:0 0 64px}
 .vtag{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;
  color:var(--bg);background:var(--accent);padding:5px 8px}
 .card{background:var(--panel);border:1px solid var(--line);padding:22px}
@@ -243,15 +240,15 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 <body>
 <div class="wrap">
 <header>
-  <div class="lockup"><span class="mark"><!-- SPDX-SnippetBegin --><!-- SPDX-License-Identifier: LicenseRef-Inkan-Mark --><!-- SPDX-SnippetCopyrightText: 2026 RexStarBSV --><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Inkan"> <defs> <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#181f1c"/><stop offset="1" stop-color="#0d1210"/> </linearGradient> <radialGradient id="glow" cx="0.5" cy="0.34" r="0.5"> <stop offset="0" stop-color="#b9c8c4" stop-opacity="0.28"/> <stop offset="1" stop-color="#b9c8c4" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" rx="120" fill="url(#bg)"/> <rect width="512" height="512" rx="120" fill="url(#glow)"/> <rect x="62" y="62" width="388" height="388" rx="86" fill="none" stroke="#b9c8c4" stroke-width="13" opacity="0.9"/> <g transform="translate(106,106) scale(1.171875)" fill="#b9c8c4" fill-rule="evenodd"> <path d="M139.57,48.0435 L226.652,48.0435 L226.652,99.2658 L205.721,99.2658 L205.721,115.742 L139.796,115.742 L139.796,143.581 L201.928,143.581 L201.928,166.756 L179.883,166.756 C185.973,173.437 192.283,182.119 198.813,192.802 L180.562,203.937 L224.651,203.937 L224.425,228 L31.3493,228 L31.3493,203.937 L112.637,203.937 L112.637,166.756 L54.0548,166.756 L54.0548,143.581 L112.637,143.581 L112.637,115.742 L50.2793,115.742 L50.2793,99.2658 L29.3484,99.2658 L29.3484,48.0435 L112.863,48.0435 L112.863,28 L139.57,28 L139.57,48.0435 M55.3945,92.1496 L200.153,92.1496 L200.153,71.8799 L55.3945,71.8799 L55.3945,92.1496 M175.429,166.756 L139.796,166.756 L139.796,203.937 L176.995,203.937 C170.755,193.695 164.445,185.013 158.065,177.891 L175.429,166.756"/> </g> </svg><!-- SPDX-SnippetEnd --></span><span class="eyebrow">Inkan Generator &amp; Verifier</span><span class="vtag">V1</span></div>
-  <h1>Generate or verify an Inkan — trust nothing, recompute everything</h1>
+  <div class="lockup"><img class="logo" width="64" height="64" alt="Inkan logo: the Inkan seal of the word Inkan" src="data:image/png;base64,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"><span class="eyebrow">Inkan Generator &amp; Verifier</span><span class="vtag">V1</span></div>
+  <h1>Generate or verify an Inkan: trust nothing, recompute everything</h1>
   <p class="dek">An Inkan is a permanent fingerprint of a piece of content, together with a picture
   of that fingerprint. This page is the reference verifier for the standard that defines them,
   <b>BRC-145</b>, and it is the whole implementation: everything below is computed here, on this
   device.</p>
   <p class="dek">Enter a <code>(data, kind)</code> pair and this page renders its canonical seal and
-  its <code>ik1</code> code — the fingerprint written as text, always <code>ik1</code> followed by
-  64 hex characters: that is <b>generation</b>. Add a seal image you were
+  its <code>ik1</code> code (the fingerprint written as text, always <code>ik1</code> followed by
+  64 hex characters): that is <b>generation</b>. Add a seal image you were
   shown and the same render is compared to it pixel-for-pixel: that is <b>verification</b>. A phishing
   lookalike fails, because it is not the byte-exact render. Both are the same computation, which is why
   they cannot disagree. No network, no server, no storage: it runs from a local file, a static host, or
@@ -268,27 +265,27 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </header>
 
 <div class="card">
-  <h2>Content anchor — typed commitment &amp; seal</h2>
+  <h2>Content anchor: typed commitment &amp; seal</h2>
   <p class="dek cardnote">The first layer of the standard. A <code>(data, kind)</code> pair commits to
   <i>typed</i> content: the kind is folded into the digest, so a seal over an address and a seal over a
   contract can never collide even when the underlying bytes are identical. Enter a pair to generate its
   anchor and seal; add the seal image someone showed you to check it pixel-for-pixel.</p>
   <p class="dek cardnote"><b>Peer-to-peer identity checks.</b> Two parties who should be holding the
   same key, address or handle can each seal it and compare: a mismatch is visible at once. Define your
-  own kind — <code>yourapp:member</code> — and that comparison can never be confused with another
+  own kind (<code>yourapp:member</code>) and that comparison can never be confused with another
   application's, because the kind is inside the digest. Per §9 of the standard, treat a visual match as
   a <i>tamper-notice channel only</i>: it is never sufficient authentication for a value-at-risk
-  decision, and a GENUINE verdict requires the full 32-byte digest — which is what the seal-image
+  decision, and a GENUINE verdict requires the full 32-byte digest, which is what the seal-image
   comparison below actually does.</p>
   <p class="dek cardnote"><b>Tiers.</b> A kind may carry <code>@t1</code>, <code>@t2</code> or
   <code>@t3</code>, choosing how many cells the seal draws: <b>72, 48 or 24</b>. More cells means more
-  visible entropy and a costlier visual forgery — roughly <b>2<sup>79.5</sup></b> distinct seals at T1,
+  visible entropy and a costlier visual forgery: roughly <b>2<sup>79.5</sup></b> distinct seals at T1,
   <b>2<sup>55.5</sup></b> at T2 and <b>2<sup>31.5</sup></b> at T3. Reserved kinds have a fixed tier
   (<code>address</code> is T1, <code>code</code> is T3). <b>Any other string defaults to T2</b>, and so
   does an unrecognised suffix: <code>@t4</code> is not a tier, so <code>thing@t4</code> is simply a kind
   whose name ends in "@t4", still at T2. Tier changes the picture only. The anchor is the full 32-byte
   digest at every tier, which is why T3's findable <i>image</i> collisions are a documented design
-  choice rather than a weakness — the digest is what commits, never the picture.</p>
+  choice rather than a weakness: the digest is what commits, never the picture.</p>
   <div class="gen">
     <figure class="live" id="live">
       <a id="sealLink" download title="Save this seal as a tagged PNG"><canvas id="cvExpected" width="224" height="224" aria-hidden="true"></canvas><img id="imExpected" alt="Your Inkan seal for the data and kind below" style="display:none"></a>
@@ -311,13 +308,13 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
       <p class="fieldnote" id="datanote"></p>
     </div>
     <div class="kindcol">
-      <label for="kindsel">Kind — what the data is</label>
+      <label for="kindsel">Kind: what the data is</label>
       <select id="kindsel"></select>
       <input type="text" id="kind" value="address" autocomplete="off"
              placeholder="any kind; add @t1/@t2/@t3 for tier">
     </div>
   </div>
-  <label for="file">Seal image to compare (optional PNG — leave empty to generate only)</label>
+  <label for="file">Seal image to compare (optional PNG; leave empty to generate only)</label>
   <input type="file" id="file" accept="image/png">
   <div class="row">
     <button id="go">Compare seal image</button>
@@ -337,10 +334,10 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </div>
 
 <div class="card" id="avcard">
-  <h2>Avalanche — why a lookalike cannot be grown from yours</h2>
+  <h2>Avalanche: why a lookalike cannot be grown from yours</h2>
   <p class="dek cardnote">The seal above is not a picture of your data, it is a picture of its digest,
   so neighbouring inputs are not neighbouring images. This flips <b>every single bit</b> of whatever is
-  in the sealed-data field, recomputes the cells each time, and reports the <b>fewest</b> that moved —
+  in the sealed-data field, recomputes the cells each time, and reports the <b>fewest</b> that moved:
   the best an attacker could hope for by nudging the input. The worst case is drawn beside yours, so
   you can see that even the least dramatic single-bit neighbour is unmistakable.</p>
   <div class="row"><button id="avgo">Flip every bit of the current data</button></div>
@@ -357,7 +354,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </div>
 
 <div class="card">
-  <h2>Code fingerprint — software &amp; build provenance</h2>
+  <h2>Code fingerprint: software &amp; build provenance</h2>
   <p class="dek cardnote">The second layer of the standard. A release publishes the
   fingerprint of the exact bytes it shipped; you recompute it here from the file you actually hold. A
   match proves the code you are running is the code that was released. Different adopters get different
@@ -384,14 +381,14 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </div>
 
 <div class="card">
-  <h2>Warrant canary — is the operator still uncompromised?</h2>
+  <h2>Warrant canary: is the operator still uncompromised?</h2>
   <p class="dek cardnote">The third layer of the standard. A canary is a signed, freshness-proofed
   statement that the publisher has not
   been compromised or coerced. <b>Absence, staleness or a bad signature is the warning.</b> The record
   embeds a recent block height and hash, so it cannot have been signed before that block existed. This
   page verifies only: it holds no key and can sign nothing.</p>
   <p class="dek cardnote"><b>How to use it.</b>
-  <b>1.</b> Get the publisher's public key from somewhere you <i>already</i> trust — pinned in an app
+  <b>1.</b> Get the publisher's public key from somewhere you <i>already</i> trust: pinned in an app
   you installed earlier, a previous release, or handed to you in person. Taking the key from the same
   page that serves the canary proves nothing, because whoever controls that page controls both.
   <b>2.</b> Fetch their latest canary record and signature from wherever they anchor it. On-chain is
@@ -401,23 +398,23 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
   <b>4.</b> Read the verdict, and sanity-check the record yourself: <code>seq</code> should be higher
   than the last one you saw, and <code>block_height</code> should be recent.</p>
   <p class="dek cardnote"><b>What the verdicts mean.</b>
-  <b>OK</b> — signed by that key and inside the freshness window.
-  <b>STALE</b> — the signature is good but the record is old. The publisher has stopped renewing;
+  <b>OK</b>: signed by that key and inside the freshness window.
+  <b>STALE</b>: the signature is good but the record is old. The publisher has stopped renewing;
   that is a warning, not a pass.
-  <b>INVALID</b> — the signature does not verify. Wrong key, altered record, or forgery.
-  <b>UNSUPPORTED</b> — a newer record version than this page implements. Get a newer verifier; it is
+  <b>INVALID</b>: the signature does not verify. Wrong key, altered record, or forgery.
+  <b>UNSUPPORTED</b>: a newer record version than this page implements. Get a newer verifier; it is
   not a finding against the publisher.
-  <b>MALFORMED</b> — the record, key or signature is not in the form the standard requires, so the
+  <b>MALFORMED</b>: the record, key or signature is not in the form the standard requires, so the
   signature could not be checked at all. Usually a truncated paste. It is not a pass, and not
   evidence of forgery.
   And the one no button can show you: <b>nothing to check at all.</b> If a canary you expect is simply
-  missing, that is the loudest result of all — the design assumes silence is what a coerced
+  missing, that is the loudest result of all: the design assumes silence is what a coerced
   publisher is able to produce.</p>
-  <p class="dek cardnote">This checks <b>any publisher's</b> canary — paste theirs below. Nothing
+  <p class="dek cardnote">This checks <b>any publisher's</b> canary: paste theirs below. Nothing
   here is specific to Inkan or to any one project.
   <a href="#" id="cnexample">Load the BRC-145 example</a> if you would rather see it work first; that
   record is dated 2026-06-30 and will read STALE once it ages past the 35-day window, which is itself
-  worth seeing — it is what a canary nobody renewed looks like.</p>
+  worth seeing: it is what a canary nobody renewed looks like.</p>
   <label for="cnrec">Canary record, exactly as published (canonical JSON)</label>
   <textarea id="cnrec" rows="5" spellcheck="false"></textarea>
   <p class="dek cardnote">Paste the record exactly as the publisher published it. The standard fixes
@@ -450,7 +447,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
   <input type="text" id="cnhash" autocomplete="off" spellcheck="false">
   <p class="dek cardnote">The record cites a block height and hash, which is what stops it being
   backdated: it cannot have been signed before that block existed. Checking that needs a fact about
-  the chain, and this page never goes online — so bring one. Enter a height you trust, from your own
+  the chain, and this page never goes online, so bring one. Enter a height you trust, from your own
   node or a wallet, and the arithmetic happens here. To check the hash the record cites, paste the hash of that same block
   as your own node or a block explorer you trust reports it, and this page compares the two. A
   mismatch is a loud failure. Leave the hash blank and the block-hash check is shown as <b>not
@@ -480,7 +477,7 @@ generated from the reference engine · self-contained &amp; inscription-ready</p
 </div>
 
 <script>
-// ==== canonical Inkan engine (inlined from Inkan/js/src — DO NOT EDIT; regenerate) ====
+// ==== canonical Inkan engine (inlined from Inkan/js/src; DO NOT EDIT, regenerate) ====
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: 2026 RexStarBSV
 // Inkan verification path (see LICENSE-VERIFY and NOTICE). Repository default licence: BSL 1.1.
@@ -3345,7 +3342,7 @@ function status (record, signatureHex, pubkeyHex, nowMs = Date.now(), maxAgeDays
   if (!isFresh(rec, nowMs, maxAgeDays)) return 'STALE'
   return 'OK'
 }
-const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f7631000048656c6c6f", "w": "TV1 seed: domain || u8(len kind) || kind || data"}], "code": [{"d": "Hello", "k": "", "h": "ik1ae63a28a7b3fbae640f24ab4003d285a453e5493b89741326a7fbcc36a2a6a44", "w": "TV1 anchor of text, default kind"}, {"d": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2", "k": "address", "h": "ik112cf1aaca7ef50793d990e94c9ae889af6f9e8fdfc28b2f9a72d4028bde05dcd", "w": "TV2 anchor of a typed address (reserved kind)"}, {"d": "X", "k": "address", "h": "ik1b49a32c4d99c6b80b331223166711da0a91105d1aea989430b8dc22e073c97fd", "w": "TV5 (address,X) \u2014 length prefix keeps the boundary unambiguous"}, {"d": "addressX", "k": "", "h": "ik13780ad6190697cc754df1159766f9c9781aa610529d0654a197a9a31c691a7f7", "w": "TV5 ('',addressX) \u2014 must NOT collide with the line above"}, {"d": "x", "k": "caf\u00e9", "h": "ik188858a890fa01bf5a463e0e4ca0181d18fe261f34799fe5c5d0ab76e0647f6af", "w": "TV4 kind as NFC \u2014 normalises before hashing"}, {"d": "x", "k": "cafe\u0301", "h": "ik188858a890fa01bf5a463e0e4ca0181d18fe261f34799fe5c5d0ab76e0647f6af", "w": "TV4 same kind as NFD \u2014 must give the identical anchor"}], "kind": [{"k": "", "h": [48, 2, 63], "w": "TV1 reserved kind '' resolves to (cells,k,motif)"}, {"k": "address", "h": [72, 1, 51], "w": "TV2 reserved kind, tier t1"}, {"k": "acme:invoice@t3", "h": [24, 5, 21], "w": "TV3 open kind + @t3, derived with no registry"}, {"k": "myapp:thing", "h": [48, 4, 11], "w": "TV3 open kind, default tier"}, {"k": "acme:vault@t1", "h": [72, 2, 27], "w": "TV3 open kind + @t1"}, {"k": "caf\u00e9@t2", "h": [48, 3, 1], "w": "TV4 non-ASCII kind resolves stably"}], "canary": [{"r": {"v": 1, "domain": "acme", "seq": 7, "date": "2026-06-30T00:00:00Z", "block_height": 870000, "block_hash": "00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff", "statement": "No warrant, gag, key compromise or coercion."}, "bytes": 222, "mh": "7b0991a1ab13b4b17384e1c6acd0017edb77bd563cdea59cdc776993d8c99362", "pub": "031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f", "sig": "3045022100d336085483c2dea86794ef3404d7dc7beef56368fd380000e4d0d8f3ac3fe50c02200a4fff49ba1173d1b66f8d4a335cb587c221db79280df23fc2b495b081c65e11", "w": "TV7 signed canary: canonical bytes, hash, and signature"}], "fp": [{"p": "build-bytes-v1", "a": "acme", "v": 1, "h": "d88657e80e283d5a44bd29b83cf8a93ec60729ec635e642b5454b8829bd3e3c6", "w": "TV6 fingerprint under adopter acme"}, {"p": "build-bytes-v1", "a": "otherapp", "v": 1, "h": "1847961553e04828204efb7322f1763b8ade6faa14f6f78e30b43957a0c24ab1", "w": "TV6 same payload, different adopter \u2014 must differ"}]}, "anchor": [{"d": "Hello", "k": "", "s": "696e6b616e2f7631000048656c6c6f", "h": "84d8d92167a91a139b00e804519d8e5ea3d0ad720394fc3aa5559ce3733a8a6b"}, {"d": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2", "k": "address", "s": "696e6b616e2f7631000761646472657373314276424d53455973745765747154466e354175346d3447466737784a614e564e32", "h": "e41a237845f172634c2a59846557aa45cfcff8c7d142cd5b2ac36d54b7e48596"}, {"d": "npub1example", "k": "identity", "s": "696e6b616e2f763100086964656e746974796e707562316578616d706c65", "h": "6e2eefe90517ddb0517c7bd45828d0d4c5c2655830311f303bee2c462ea8d76d"}, {"d": "acct-0", "k": "account", "s": "696e6b616e2f763100076163636f756e74616363742d30", "h": "7f461c99ac51e5e58971a6b93ba31558305434b4ff11318cd13df3a3e2b9d40c"}, {"d": "signer-01", "k": "signer", "s": "696e6b616e2f763100067369676e65727369676e65722d3031", "h": "8d39502b0d2da25b39f6c89ade34713012a480bb2bc8cebb300bf6e1875aefb4"}], "render": [{"d": "f43a9ec0caba3230da8d0da9d941c58544ea2904a1e0e8f7a4c4821b5d3df10b", "k": "", "h": "12faacb9d912d0622bc3a59bda276c65d9a57ebc647b70b8d0009bf14a4adcc9"}, {"d": "19e65e19ab31556eff3b654f78b093fee703ee61a0813d62dc1dc5b81b7e5932", "k": "address", "h": "edcb080003016b00226a8b23e872ad557cbf5029f3569a4c264c08e4e7238738"}, {"d": "dbb353561b506b1422bcdd030949ed8228fc3722531c77b0dafc3f57eb0a74e8", "k": "code", "h": "9a630ec6a950d0e40283c8e9edf6590ceb5da15c128b1d2d7057b597ab79a4d5"}, {"d": "d5859cb9c7ae2f323f4b9e510c87c769dd3b6f7d40d16564bbecb6177a430b81", "k": "custom/48", "h": "f55fa5d97b56d73f83c8c896cba5cb6bef3a1141ceddcd4428d0c7ecd6dc1a8b"}, {"d": "a5fc46db351d0df6c7066562271d8a659386afc977a24e08f6a465f2ec96b6f1", "k": "custom/72", "h": "320925f4671d85259109c828ded8a9e65db50c0ed6f20a0d5df0af0acf1a5f63"}, {"d": "80939da5d6fcbb6b4e3bc91d1adc87308f2b7aead6768c07322eb59198249b6b", "k": "identity", "h": "d6efd5ada027f3d0211c48def01dea54e03d6ba08a4f5cc7999b4c75a0397961"}, {"d": "4d4f749fdf43701c9643670b35812e9775405b773e592437fabf6d85af725cbb", "k": "signer", "h": "ea2b330a33eec32c1c76cad7274e9b6f8a28ad0c2f20041b8ab51fea98fe6c97"}, {"d": "5cab5bd192bd6c222ce3129574c8e2da0ce8bb14825970494fe93424657aa5f1", "k": "vault", "h": "a6f37c107ffc163e59ce8ff9a71ce6ca663cd5b6daba1d5e9e317a1d0043343e"}], "fp": [{"p": "build-bytes-v1", "a": "acme", "v": 1, "h": "d88657e80e283d5a44bd29b83cf8a93ec60729ec635e642b5454b8829bd3e3c6"}, {"p": "build-bytes-v2", "a": "acme", "v": 1, "h": "ac3fccf0d72232d7cd17038116859fda0e6c8f406cf6dc49b3313288f0158458"}, {"p": "build-bytes-v1", "a": "otherapp", "v": 1, "h": "1847961553e04828204efb7322f1763b8ade6faa14f6f78e30b43957a0c24ab1"}, {"p": "", "a": "acme", "v": 1, "h": "25c1fc322f32cf05dd0355e2aff0f0f2441bd4057b5c4a9e8f40a307f79bb786"}], "unicode": {"accept": [{"data": ["0063", "0061", "0066", "0065", "0301"], "if_passed_as_bytes": "ik191d9326afef7acdb46684756ccb7db2ec0329cafd74a03a95c567a4aeba3dbe6", "kind": [], "name": "decomposed-cafe", "result_if_accepted": {"code": "ik17288300319e48fa900f4c3f938e938fa4a8c6966f33a8cc8cde58ddd498b3bd1", "data_nfc": ["0063", "0061", "0066", "00E9"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0063", "0061", "0066", "00E9"], "kind": [], "name": "precomposed-cafe", "result_if_accepted": {"code": "ik17288300319e48fa900f4c3f938e938fa4a8c6966f33a8cc8cde58ddd498b3bd1", "data_nfc": ["0063", "0061", "0066", "00E9"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0061", "FDD0", "0062", "FFFE"], "kind": [], "name": "noncharacters-bmp", "result_if_accepted": {"code": "ik1eead6d4d264a9a350051bc23d6aa553ed745660b1e6a4c71105b85a3ef4aa4af", "data_nfc": ["0061", "FDD0", "0062", "FFFE"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["10FFFF", "1FFFE"], "kind": [], "name": "noncharacters-supplementary", "result_if_accepted": {"code": "ik1a7aedb3e5ac34b1f26ca8fde44a0a4d48ca08099f94a051293eb7754f020562f", "data_nfc": ["10FFFF", "1FFFE"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0078"], "kind": ["006E", "0063", "003A", "FDD0", "0040", "0074", "0033"], "name": "noncharacter-in-kind", "result_if_accepted": {"code": "ik1bce96cae15f98f684e5b88fe182c3e0decdf3656f8e50b6c79fa3375edf62119", "data_nfc": ["0078"], "kind_nfc": ["006E", "0063", "003A", "FDD0", "0040", "0074", "0033"], "resolve": [24, 4, 23]}}, {"data": ["E000", "F0000"], "kind": [], "name": "private-use", "result_if_accepted": {"code": "ik18054efce1e8ff6855c4a5fb237033ada1b5235dca0c1046288404a63faaaa927", "data_nfc": ["E000", "F0000"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"adopter": ["0061", "0063", "006D", "0065", "FDEF"], "fingerprint_version": 1, "name": "noncharacter-in-adopter", "payload_utf8": "build-bytes-v1", "result_if_accepted": {"adopter_nfc": ["0061", "0063", "006D", "0065", "FDEF"], "fingerprint_hex": "0d36ed8a5935b6a2f4967f0123a77fa00e449e0644aa7c46c7b630e02aaf1a9e"}}], "either_or": [{"data": ["0065", "0897", "0327"], "kind": [], "name": "pepet-reorders-and-composes", "never": ["ik1883baf1d9618d2adecec5e4d8b5641edc22ff92568faa9050e00a6e109f282ef"], "newest_code_point_assigned_in": "16.0", "result_if_accepted": {"code": "ik174047d56c5a5fae88e083d5c5cd6d2d52c07991d79f10070a88381a492d86351", "data_nfc": ["0229", "0897"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0065", "1AD0", "0327"], "kind": [], "name": "u1ad0-reorders-and-composes", "never": ["ik19fde99f970fde7200137f534ea370dc4ad950ae86f51efc17f0a43ef6200bdf2"], "newest_code_point_assigned_in": "17.0", "result_if_accepted": {"code": "ik107a893a8c984b6a864c8fc6a8c436609a8c5f3bf0eb332b63ed74e92921ac10e", "data_nfc": ["0229", "1AD0"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0065", "0897", "0327", "0065", "1AD0", "0327"], "kind": [], "name": "both", "never": ["ik13129b1260c64af311f0d8ed0388da9efafa47c2d5e1a13cd2f99ee8ec3ce22e4", "ik13777f25d4a9ddd107d587252db4d48018ce7e63a2102b163205d2d70f617def2"], "newest_code_point_assigned_in": "17.0", "result_if_accepted": {"code": "ik1cc0c4ee5425b088beb139da48ceb8cd1d9ae93444e3f5bdac8c797aabac05042", "data_nfc": ["0229", "0897", "0229", "1AD0"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["1611E", "1611E"], "kind": [], "name": "gurung-khema-composes", "never": ["ik1b9d0b527c7530af24c9991371c5094702bb5b3c48e4263cb36306dbad4caca0f"], "newest_code_point_assigned_in": "16.0", "result_if_accepted": {"code": "ik1f9f448ca0cd6d6abd9e34b47135aa6e919c00c70bd1d268d4c073ad248db1dfe", "data_nfc": ["16121"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0078"], "kind": ["006E", "0073", "003A", "0065", "0897", "0327"], "name": "pepet-in-kind", "never": ["ik160d5d3a8ad1b2f45c3f70979ebffac763a143f4f2419f635e7fc9aefa17f4f96"], "newest_code_point_assigned_in": "16.0", "result_if_accepted": {"code": "ik10d1f18d042c3b68b4504a80cafa40af533f46e1c0d9792f02d20a98ad51e3d04", "data_nfc": ["0078"], "kind_nfc": ["006E", "0073", "003A", "0229", "0897"], "resolve": [48, 1, 15]}}, {"adopter": ["0061", "0063", "006D", "0065", "002D", "0065", "0897", "0327"], "fingerprint_version": 1, "name": "pepet-in-adopter", "never": ["29aed98a90dc40db40d1a9407f5909f53374fb2a13af8e556e192bab231d27b7"], "newest_code_point_assigned_in": "16.0", "payload_utf8": "build-bytes-v1", "result_if_accepted": {"adopter_nfc": ["0061", "0063", "006D", "0065", "002D", "0229", "0897"], "fingerprint_hex": "f5f5e3bcf6ef11365a6a6452f8a18fc809a3cc7f00ec86cb9d4127290d9de123"}}], "reject_unless_assigned": [{"data": ["0061", "0378"], "kind": [], "name": "u0378-in-data", "unassigned_through": "17.0"}, {"data": ["50000"], "kind": [], "name": "plane-5-in-data", "unassigned_through": "17.0"}, {"data": ["0078"], "kind": ["0078", "0378", "0040", "0074", "0033"], "name": "u0378-in-kind", "unassigned_through": "17.0"}, {"adopter": ["0061", "0063", "006D", "0065", "0378"], "fingerprint_version": 1, "name": "u0378-in-adopter", "payload_utf8": "build-bytes-v1", "unassigned_through": "17.0"}]}, "probes": [["3.0", "61 346 323", "1EA1 346"], ["3.0", "61 347 301", "E1 347"], ["3.0", "4E 300", "1F8"], ["3.1", "61 1D165 301", "E1 1D165"], ["3.1", "61 1D166 301", "E1 1D166"], ["3.2", "61 363 323", "1EA1 363"], ["3.2", "61 364 323", "1EA1 364"], ["4.0", "61 350 323", "1EA1 350"], ["4.0", "61 351 323", "1EA1 351"], ["4.1", "61 358 301", "E1 358"], ["4.1", "61 359 301", "E1 359"], ["5.0", "61 5BA 301", "E1 5BA"], ["5.0", "61 7EB 323", "1EA1 7EB"], ["5.0", "1B05 1B35", "1B06"], ["5.1", "61 487 323", "1EA1 487"], ["5.1", "61 616 323", "1EA1 616"], ["5.2", "61 816 323", "1EA1 816"], ["5.2", "61 817 323", "1EA1 817"], ["6.0", "61 65F 301", "E1 65F"], ["6.0", "61 859 301", "E1 859"], ["6.1", "61 8E4 323", "1EA1 8E4"], ["6.1", "61 8E5 323", "1EA1 8E5"], ["7.0", "61 8FF 323", "1EA1 8FF"], ["7.0", "61 1AB0 323", "1EA1 1AB0"], ["7.0", "11347 1133E", "1134B"], ["8.0", "61 8E3 301", "E1 8E3"], ["8.0", "61 A69E 323", "1EA1 A69E"], ["9.0", "61 8D4 323", "1EA1 8D4"], ["9.0", "61 8D5 323", "1EA1 8D5"], ["10.0", "61 D3B 301", "E1 D3B"], ["10.0", "61 D3C 301", "E1 D3C"], ["11.0", "61 7FD 301", "E1 7FD"], ["11.0", "61 8D3 301", "E1 8D3"], ["12.0", "61 EBA 301", "E1 EBA"], ["12.0", "61 119E0 301", "E1 119E0"], ["13.0", "61 1ABF 301", "E1 1ABF"], ["13.0", "61 1AC0 301", "E1 1AC0"], ["13.0", "11935 11930", "11938"], ["14.0", "61 898 323", "1EA1 898"], ["14.0", "61 899 301", "E1 899"], ["15.0", "61 10EFD 301", "E1 10EFD"], ["15.0", "61 10EFE 301", "E1 10EFE"], ["16.0", "61 897 323", "1EA1 897"], ["16.0", "61 10D69 323", "1EA1 10D69"], ["16.0", "105D2 307", "105C9"], ["17.0", "61 1ACF 323", "1EA1 1ACF"], ["17.0", "61 1AD0 323", "1EA1 1AD0"]]};
+const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f7631000048656c6c6f", "w": "TV1 seed: domain || u8(len kind) || kind || data"}], "code": [{"d": "Hello", "k": "", "h": "ik1ae63a28a7b3fbae640f24ab4003d285a453e5493b89741326a7fbcc36a2a6a44", "w": "TV1 anchor of text, default kind"}, {"d": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2", "k": "address", "h": "ik112cf1aaca7ef50793d990e94c9ae889af6f9e8fdfc28b2f9a72d4028bde05dcd", "w": "TV2 anchor of a typed address (reserved kind)"}, {"d": "X", "k": "address", "h": "ik1b49a32c4d99c6b80b331223166711da0a91105d1aea989430b8dc22e073c97fd", "w": "TV5 (address,X): length prefix keeps the boundary unambiguous"}, {"d": "addressX", "k": "", "h": "ik13780ad6190697cc754df1159766f9c9781aa610529d0654a197a9a31c691a7f7", "w": "TV5 ('',addressX): must NOT collide with the line above"}, {"d": "x", "k": "caf\u00e9", "h": "ik188858a890fa01bf5a463e0e4ca0181d18fe261f34799fe5c5d0ab76e0647f6af", "w": "TV4 kind as NFC: normalises before hashing"}, {"d": "x", "k": "cafe\u0301", "h": "ik188858a890fa01bf5a463e0e4ca0181d18fe261f34799fe5c5d0ab76e0647f6af", "w": "TV4 same kind as NFD: must give the identical anchor"}], "kind": [{"k": "", "h": [48, 2, 63], "w": "TV1 reserved kind '' resolves to (cells,k,motif)"}, {"k": "address", "h": [72, 1, 51], "w": "TV2 reserved kind, tier t1"}, {"k": "acme:invoice@t3", "h": [24, 5, 21], "w": "TV3 open kind + @t3, derived with no registry"}, {"k": "myapp:thing", "h": [48, 4, 11], "w": "TV3 open kind, default tier"}, {"k": "acme:vault@t1", "h": [72, 2, 27], "w": "TV3 open kind + @t1"}, {"k": "caf\u00e9@t2", "h": [48, 3, 1], "w": "TV4 non-ASCII kind resolves stably"}], "canary": [{"r": {"v": 1, "domain": "acme", "seq": 7, "date": "2026-06-30T00:00:00Z", "block_height": 870000, "block_hash": "00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff", "statement": "No warrant, gag, key compromise or coercion."}, "bytes": 222, "mh": "7b0991a1ab13b4b17384e1c6acd0017edb77bd563cdea59cdc776993d8c99362", "pub": "031b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f", "sig": "3045022100d336085483c2dea86794ef3404d7dc7beef56368fd380000e4d0d8f3ac3fe50c02200a4fff49ba1173d1b66f8d4a335cb587c221db79280df23fc2b495b081c65e11", "w": "TV7 signed canary: canonical bytes, hash, and signature"}], "fp": [{"p": "build-bytes-v1", "a": "acme", "v": 1, "h": "d88657e80e283d5a44bd29b83cf8a93ec60729ec635e642b5454b8829bd3e3c6", "w": "TV6 fingerprint under adopter acme"}, {"p": "build-bytes-v1", "a": "otherapp", "v": 1, "h": "1847961553e04828204efb7322f1763b8ade6faa14f6f78e30b43957a0c24ab1", "w": "TV6 same payload, different adopter: must differ"}]}, "anchor": [{"d": "Hello", "k": "", "s": "696e6b616e2f7631000048656c6c6f", "h": "84d8d92167a91a139b00e804519d8e5ea3d0ad720394fc3aa5559ce3733a8a6b"}, {"d": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2", "k": "address", "s": "696e6b616e2f7631000761646472657373314276424d53455973745765747154466e354175346d3447466737784a614e564e32", "h": "e41a237845f172634c2a59846557aa45cfcff8c7d142cd5b2ac36d54b7e48596"}, {"d": "npub1example", "k": "identity", "s": "696e6b616e2f763100086964656e746974796e707562316578616d706c65", "h": "6e2eefe90517ddb0517c7bd45828d0d4c5c2655830311f303bee2c462ea8d76d"}, {"d": "acct-0", "k": "account", "s": "696e6b616e2f763100076163636f756e74616363742d30", "h": "7f461c99ac51e5e58971a6b93ba31558305434b4ff11318cd13df3a3e2b9d40c"}, {"d": "signer-01", "k": "signer", "s": "696e6b616e2f763100067369676e65727369676e65722d3031", "h": "8d39502b0d2da25b39f6c89ade34713012a480bb2bc8cebb300bf6e1875aefb4"}], "render": [{"d": "f43a9ec0caba3230da8d0da9d941c58544ea2904a1e0e8f7a4c4821b5d3df10b", "k": "", "h": "12faacb9d912d0622bc3a59bda276c65d9a57ebc647b70b8d0009bf14a4adcc9"}, {"d": "19e65e19ab31556eff3b654f78b093fee703ee61a0813d62dc1dc5b81b7e5932", "k": "address", "h": "edcb080003016b00226a8b23e872ad557cbf5029f3569a4c264c08e4e7238738"}, {"d": "dbb353561b506b1422bcdd030949ed8228fc3722531c77b0dafc3f57eb0a74e8", "k": "code", "h": "9a630ec6a950d0e40283c8e9edf6590ceb5da15c128b1d2d7057b597ab79a4d5"}, {"d": "d5859cb9c7ae2f323f4b9e510c87c769dd3b6f7d40d16564bbecb6177a430b81", "k": "custom/48", "h": "f55fa5d97b56d73f83c8c896cba5cb6bef3a1141ceddcd4428d0c7ecd6dc1a8b"}, {"d": "a5fc46db351d0df6c7066562271d8a659386afc977a24e08f6a465f2ec96b6f1", "k": "custom/72", "h": "320925f4671d85259109c828ded8a9e65db50c0ed6f20a0d5df0af0acf1a5f63"}, {"d": "80939da5d6fcbb6b4e3bc91d1adc87308f2b7aead6768c07322eb59198249b6b", "k": "identity", "h": "d6efd5ada027f3d0211c48def01dea54e03d6ba08a4f5cc7999b4c75a0397961"}, {"d": "4d4f749fdf43701c9643670b35812e9775405b773e592437fabf6d85af725cbb", "k": "signer", "h": "ea2b330a33eec32c1c76cad7274e9b6f8a28ad0c2f20041b8ab51fea98fe6c97"}, {"d": "5cab5bd192bd6c222ce3129574c8e2da0ce8bb14825970494fe93424657aa5f1", "k": "vault", "h": "a6f37c107ffc163e59ce8ff9a71ce6ca663cd5b6daba1d5e9e317a1d0043343e"}], "fp": [{"p": "build-bytes-v1", "a": "acme", "v": 1, "h": "d88657e80e283d5a44bd29b83cf8a93ec60729ec635e642b5454b8829bd3e3c6"}, {"p": "build-bytes-v2", "a": "acme", "v": 1, "h": "ac3fccf0d72232d7cd17038116859fda0e6c8f406cf6dc49b3313288f0158458"}, {"p": "build-bytes-v1", "a": "otherapp", "v": 1, "h": "1847961553e04828204efb7322f1763b8ade6faa14f6f78e30b43957a0c24ab1"}, {"p": "", "a": "acme", "v": 1, "h": "25c1fc322f32cf05dd0355e2aff0f0f2441bd4057b5c4a9e8f40a307f79bb786"}], "unicode": {"accept": [{"data": ["0063", "0061", "0066", "0065", "0301"], "if_passed_as_bytes": "ik191d9326afef7acdb46684756ccb7db2ec0329cafd74a03a95c567a4aeba3dbe6", "kind": [], "name": "decomposed-cafe", "result_if_accepted": {"code": "ik17288300319e48fa900f4c3f938e938fa4a8c6966f33a8cc8cde58ddd498b3bd1", "data_nfc": ["0063", "0061", "0066", "00E9"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0063", "0061", "0066", "00E9"], "kind": [], "name": "precomposed-cafe", "result_if_accepted": {"code": "ik17288300319e48fa900f4c3f938e938fa4a8c6966f33a8cc8cde58ddd498b3bd1", "data_nfc": ["0063", "0061", "0066", "00E9"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0061", "FDD0", "0062", "FFFE"], "kind": [], "name": "noncharacters-bmp", "result_if_accepted": {"code": "ik1eead6d4d264a9a350051bc23d6aa553ed745660b1e6a4c71105b85a3ef4aa4af", "data_nfc": ["0061", "FDD0", "0062", "FFFE"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["10FFFF", "1FFFE"], "kind": [], "name": "noncharacters-supplementary", "result_if_accepted": {"code": "ik1a7aedb3e5ac34b1f26ca8fde44a0a4d48ca08099f94a051293eb7754f020562f", "data_nfc": ["10FFFF", "1FFFE"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0078"], "kind": ["006E", "0063", "003A", "FDD0", "0040", "0074", "0033"], "name": "noncharacter-in-kind", "result_if_accepted": {"code": "ik1bce96cae15f98f684e5b88fe182c3e0decdf3656f8e50b6c79fa3375edf62119", "data_nfc": ["0078"], "kind_nfc": ["006E", "0063", "003A", "FDD0", "0040", "0074", "0033"], "resolve": [24, 4, 23]}}, {"data": ["E000", "F0000"], "kind": [], "name": "private-use", "result_if_accepted": {"code": "ik18054efce1e8ff6855c4a5fb237033ada1b5235dca0c1046288404a63faaaa927", "data_nfc": ["E000", "F0000"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"adopter": ["0061", "0063", "006D", "0065", "FDEF"], "fingerprint_version": 1, "name": "noncharacter-in-adopter", "payload_utf8": "build-bytes-v1", "result_if_accepted": {"adopter_nfc": ["0061", "0063", "006D", "0065", "FDEF"], "fingerprint_hex": "0d36ed8a5935b6a2f4967f0123a77fa00e449e0644aa7c46c7b630e02aaf1a9e"}}], "either_or": [{"data": ["0065", "0897", "0327"], "kind": [], "name": "pepet-reorders-and-composes", "never": ["ik1883baf1d9618d2adecec5e4d8b5641edc22ff92568faa9050e00a6e109f282ef"], "newest_code_point_assigned_in": "16.0", "result_if_accepted": {"code": "ik174047d56c5a5fae88e083d5c5cd6d2d52c07991d79f10070a88381a492d86351", "data_nfc": ["0229", "0897"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0065", "1AD0", "0327"], "kind": [], "name": "u1ad0-reorders-and-composes", "never": ["ik19fde99f970fde7200137f534ea370dc4ad950ae86f51efc17f0a43ef6200bdf2"], "newest_code_point_assigned_in": "17.0", "result_if_accepted": {"code": "ik107a893a8c984b6a864c8fc6a8c436609a8c5f3bf0eb332b63ed74e92921ac10e", "data_nfc": ["0229", "1AD0"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0065", "0897", "0327", "0065", "1AD0", "0327"], "kind": [], "name": "both", "never": ["ik13129b1260c64af311f0d8ed0388da9efafa47c2d5e1a13cd2f99ee8ec3ce22e4", "ik13777f25d4a9ddd107d587252db4d48018ce7e63a2102b163205d2d70f617def2"], "newest_code_point_assigned_in": "17.0", "result_if_accepted": {"code": "ik1cc0c4ee5425b088beb139da48ceb8cd1d9ae93444e3f5bdac8c797aabac05042", "data_nfc": ["0229", "0897", "0229", "1AD0"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["1611E", "1611E"], "kind": [], "name": "gurung-khema-composes", "never": ["ik1b9d0b527c7530af24c9991371c5094702bb5b3c48e4263cb36306dbad4caca0f"], "newest_code_point_assigned_in": "16.0", "result_if_accepted": {"code": "ik1f9f448ca0cd6d6abd9e34b47135aa6e919c00c70bd1d268d4c073ad248db1dfe", "data_nfc": ["16121"], "kind_nfc": [], "resolve": [48, 2, 63]}}, {"data": ["0078"], "kind": ["006E", "0073", "003A", "0065", "0897", "0327"], "name": "pepet-in-kind", "never": ["ik160d5d3a8ad1b2f45c3f70979ebffac763a143f4f2419f635e7fc9aefa17f4f96"], "newest_code_point_assigned_in": "16.0", "result_if_accepted": {"code": "ik10d1f18d042c3b68b4504a80cafa40af533f46e1c0d9792f02d20a98ad51e3d04", "data_nfc": ["0078"], "kind_nfc": ["006E", "0073", "003A", "0229", "0897"], "resolve": [48, 1, 15]}}, {"adopter": ["0061", "0063", "006D", "0065", "002D", "0065", "0897", "0327"], "fingerprint_version": 1, "name": "pepet-in-adopter", "never": ["29aed98a90dc40db40d1a9407f5909f53374fb2a13af8e556e192bab231d27b7"], "newest_code_point_assigned_in": "16.0", "payload_utf8": "build-bytes-v1", "result_if_accepted": {"adopter_nfc": ["0061", "0063", "006D", "0065", "002D", "0229", "0897"], "fingerprint_hex": "f5f5e3bcf6ef11365a6a6452f8a18fc809a3cc7f00ec86cb9d4127290d9de123"}}], "reject_unless_assigned": [{"data": ["0061", "0378"], "kind": [], "name": "u0378-in-data", "unassigned_through": "17.0"}, {"data": ["50000"], "kind": [], "name": "plane-5-in-data", "unassigned_through": "17.0"}, {"data": ["0078"], "kind": ["0078", "0378", "0040", "0074", "0033"], "name": "u0378-in-kind", "unassigned_through": "17.0"}, {"adopter": ["0061", "0063", "006D", "0065", "0378"], "fingerprint_version": 1, "name": "u0378-in-adopter", "payload_utf8": "build-bytes-v1", "unassigned_through": "17.0"}]}, "probes": [["3.0", "61 346 323", "1EA1 346"], ["3.0", "61 347 301", "E1 347"], ["3.0", "4E 300", "1F8"], ["3.1", "61 1D165 301", "E1 1D165"], ["3.1", "61 1D166 301", "E1 1D166"], ["3.2", "61 363 323", "1EA1 363"], ["3.2", "61 364 323", "1EA1 364"], ["4.0", "61 350 323", "1EA1 350"], ["4.0", "61 351 323", "1EA1 351"], ["4.1", "61 358 301", "E1 358"], ["4.1", "61 359 301", "E1 359"], ["5.0", "61 5BA 301", "E1 5BA"], ["5.0", "61 7EB 323", "1EA1 7EB"], ["5.0", "1B05 1B35", "1B06"], ["5.1", "61 487 323", "1EA1 487"], ["5.1", "61 616 323", "1EA1 616"], ["5.2", "61 816 323", "1EA1 816"], ["5.2", "61 817 323", "1EA1 817"], ["6.0", "61 65F 301", "E1 65F"], ["6.0", "61 859 301", "E1 859"], ["6.1", "61 8E4 323", "1EA1 8E4"], ["6.1", "61 8E5 323", "1EA1 8E5"], ["7.0", "61 8FF 323", "1EA1 8FF"], ["7.0", "61 1AB0 323", "1EA1 1AB0"], ["7.0", "11347 1133E", "1134B"], ["8.0", "61 8E3 301", "E1 8E3"], ["8.0", "61 A69E 323", "1EA1 A69E"], ["9.0", "61 8D4 323", "1EA1 8D4"], ["9.0", "61 8D5 323", "1EA1 8D5"], ["10.0", "61 D3B 301", "E1 D3B"], ["10.0", "61 D3C 301", "E1 D3C"], ["11.0", "61 7FD 301", "E1 7FD"], ["11.0", "61 8D3 301", "E1 8D3"], ["12.0", "61 EBA 301", "E1 EBA"], ["12.0", "61 119E0 301", "E1 119E0"], ["13.0", "61 1ABF 301", "E1 1ABF"], ["13.0", "61 1AC0 301", "E1 1AC0"], ["13.0", "11935 11930", "11938"], ["14.0", "61 898 323", "1EA1 898"], ["14.0", "61 899 301", "E1 899"], ["15.0", "61 10EFD 301", "E1 10EFD"], ["15.0", "61 10EFE 301", "E1 10EFE"], ["16.0", "61 897 323", "1EA1 897"], ["16.0", "61 10D69 323", "1EA1 10D69"], ["16.0", "105D2 307", "105C9"], ["17.0", "61 1ACF 323", "1EA1 1ACF"], ["17.0", "61 1AD0 323", "1EA1 1AD0"]]};
 // ==== verifier UI ====
 (function(){
   const $ = id => document.getElementById(id);
@@ -3778,24 +3775,24 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
     const q = s => { s = String(s); return JSON.stringify(s.length > 16 ? s.slice(0, 15) + '\u2026' : s); };
     const kinds = a => a.map(v => v.k === '' ? "''" : v.k).join(' ');
     const lines = [pass + ' of ' + total + ' checks, recomputed on every load.', '',
-                   'TEXT \u2014 this browser\'s character database is ' + $('univer').textContent + '. ' +
+                   'TEXT: this browser\'s character database is ' + $('univer').textContent + '. ' +
                    uniPass + ' of ' + uniTotal + ' Unicode checks agree' + (textProblem
                      ? ': ' + textProblem + ', so non-ASCII text is refused here.' : ' (character check and normaliser).'), '',
-                   'PUBLISHED IN BRC-145 (apps/0145.md) \u2014 ' + brcTotal + ':'];
-    for (const v of SELFTEST.brc.seed) lines.push('  seed ' + q(v.d) + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.code) lines.push('  code ' + q(v.d) + ' ' + q(v.k) + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.kind) lines.push('  kind ' + q(v.k) + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.fp)   lines.push('  fp ' + q(v.p) + ' @' + v.a + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.canary) lines.push('  canary ' + v.r.domain + ' seq' + v.r.seq + ' \u2014 ' + v.w);
-    lines.push('', 'OWN CORPUS \u2014 ' + (total - brcTotal) + ':',
-      '  end-to-end \u00d7' + SELFTEST.anchor.length + ' \u2014 data \u2192 anchor bytes \u2192 pixels (' +
+                   'PUBLISHED IN BRC-145 (apps/0145.md), ' + brcTotal + ':'];
+    for (const v of SELFTEST.brc.seed) lines.push('  seed ' + q(v.d) + ': ' + v.w);
+    for (const v of SELFTEST.brc.code) lines.push('  code ' + q(v.d) + ' ' + q(v.k) + ': ' + v.w);
+    for (const v of SELFTEST.brc.kind) lines.push('  kind ' + q(v.k) + ': ' + v.w);
+    for (const v of SELFTEST.brc.fp)   lines.push('  fp ' + q(v.p) + ' @' + v.a + ': ' + v.w);
+    for (const v of SELFTEST.brc.canary) lines.push('  canary ' + v.r.domain + ' seq' + v.r.seq + ': ' + v.w);
+    lines.push('', 'OWN CORPUS, ' + (total - brcTotal) + ':',
+      '  end-to-end \u00d7' + SELFTEST.anchor.length + ': data \u2192 anchor bytes \u2192 pixels (' +
         kinds(SELFTEST.anchor) + ')',
-      '  render \u00d7' + SELFTEST.render.length + ' \u2014 pinned digest \u2192 pinned pixels, every cell profile',
-      '  fingerprint \u00d7' + SELFTEST.fp.length + ' \u2014 adopter-namespaced digests',
-      '  png \u00d72 \u2014 chunks exactly IHDR,PLTE,IDAT,IEND',
-      '  png decoder \u00d73 \u2014 reads the seal back; refuses a bad CRC and a cICP chunk',
-      '  unicode \u00d7' + SELFTEST.unicode.accept.length + ' \u2014 text and adopter names every database knows (SPEC \u00a71)',
-      '  canary negatives \u00d72 \u2014 tampered record and corrupted signature must be rejected',
+      '  render \u00d7' + SELFTEST.render.length + ': pinned digest \u2192 pinned pixels, every cell profile',
+      '  fingerprint \u00d7' + SELFTEST.fp.length + ': adopter-namespaced digests',
+      '  png \u00d72: chunks exactly IHDR,PLTE,IDAT,IEND',
+      '  png decoder \u00d73: reads the seal back; refuses a bad CRC and a cICP chunk',
+      '  unicode \u00d7' + SELFTEST.unicode.accept.length + ': text and adopter names every database knows (SPEC \u00a71)',
+      '  canary negatives \u00d72: tampered record and corrupted signature must be rejected',
       '', 'PNG bytes are never compared: BRC-145 makes decoded RGB the',
       'invariant, deflate output being per-implementation.',
       'Verification only: this page holds no key and can sign nothing.');
@@ -3815,10 +3812,10 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
     $('selftest').textContent = ok
       ? ('self-test ✓ ' + pass + '/' + total + ' vectors · ' + brcPass + ' published in BRC-145' +
          (textProblem ? ' · non-ASCII text refused in this browser' : ''))
-      : ('self-test FAILED ' + pass + '/' + total + ' vectors — do not trust this page');
+      : ('self-test FAILED ' + pass + '/' + total + ' vectors: do not trust this page');
     $('selftest').style.color = ok ? 'var(--good)' : 'var(--bad)';
   } catch(e){
-    $('selftest').textContent = 'self-test ✗ engine error — do not trust this page';
+    $('selftest').textContent = 'self-test ✗ engine error: do not trust this page';
     $('selftest').style.color = 'var(--bad)';
   }
 
@@ -3957,7 +3954,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       if (p.tooLarge){ ok=null; summary='Genuine seal recomputed above. The presented file could not be checked: '+p.tooLarge+'.'; }
       else if (p.rejected){
         ok=false;
-        summary='REJECTED — '+p.rejected+'.'+(p.size ? ' A screenshot or resized copy cannot be byte-compared (that strictness is what defeats look-alikes); compare it by eye to the genuine seal above, or present the original seal PNG (224×224, or an exact integer multiple).' : '');
+        summary='REJECTED: '+p.rejected+'.'+(p.size ? ' A screenshot or resized copy cannot be byte-compared (that strictness is what defeats look-alikes); compare it by eye to the genuine seal above, or present the original seal PNG (224×224, or an exact integer multiple).' : '');
       } else {
         // Only a file the profile accepts is read for its embedded tag, which is a hint and never trusted.
         embedded = readTag(fileBytes);
@@ -3965,8 +3962,8 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
         drawRGB($('cvGot'), p); figGot.style.display='';
         presentedHex = toHex(sha256(p.pixels)); presentedSize = p.size;
         ok = presentedHex === rgbHex;
-        summary = ok ? 'GENUINE — presented seal is the exact render for this (data, kind)'
-                     : 'MISMATCH — presented seal is NOT the genuine render (possible lookalike)';
+        summary = ok ? 'GENUINE: presented seal is the exact render for this (data, kind)'
+                     : 'MISMATCH: presented seal is NOT the genuine render (possible lookalike)';
       }
     } else {
       summary = 'Recomputed the canonical seal shown above. Choose a seal image and press Compare to check one.';
@@ -3983,7 +3980,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       bold('code:'), ' '+code, BR,
       bold('genuine RGB sha256:'), ' '+rgbHex,
       ...(presentedHex ? [BR, bold('presented RGB sha256:'), ' '+presentedHex+' ('+presentedSize+')'] : []),
-      ...(embedded && embedded.code ? [BR, bold('embedded code (untrusted):'), ' '+embedded.code+' — ',
+      ...(embedded && embedded.code ? [BR, bold('embedded code (untrusted):'), ' '+embedded.code+', ',
         embedded.code===code ? tone('matches', 'good') : tone('DOES NOT MATCH recomputed', 'bad')] : []));
 
     lastReport = Object.assign({report:'inkan-verification', verifier_version:'V1', seal_version:SEAL_VERSION,
@@ -4129,7 +4126,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
     verdict.className = 'verdict';
     if (!base.length){
       verdict.className = 'verdict';
-      verdict.textContent = 'Nothing to flip yet — type into the sealed-data field above.';
+      verdict.textContent = 'Nothing to flip yet: type into the sealed-data field above.';
       $('figAv1').style.display = 'none';
       fill(kv, 'An empty input has no bits, so there are no neighbours to compare. Any value ' +
                'works: an address, a name, a sentence.');
@@ -4164,10 +4161,10 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
     fill(kv,
       bold('kind:'), ' ' + (kind || '(generic)') + ' \u00a0 ', bold('cells:'), ' ' + cells + ' \u00a0 ',
       bold('bits flipped:'), ' ' + n + (base.length > nBytes ? ' (first 64 bytes)' : ''), BR,
-      bold('cells changed \u2014 fewest:'), ' ' + min + ' \u00a0 ', bold('mean:'), ' ' + (sum / n).toFixed(1) +
+      bold('cells changed, fewest:'), ' ' + min + ' \u00a0 ', bold('mean:'), ' ' + (sum / n).toFixed(1) +
       ' \u00a0 ', bold('most:'), ' ' + max, BR,
       'The right-hand seal is the FEWEST-change case, so every other single-bit edit differs more. ' +
-      'A seal is a picture of the digest, not of the data \u2014 which is why similar inputs do not ' +
+      'A seal is a picture of the digest, not of the data, which is why similar inputs do not ' +
       'produce similar images, and a lookalike cannot be approached by nudging.');
   }
   $('avgo').onclick = runAvalanche;
@@ -4198,7 +4195,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
         out.impossible = true;
         out.height = { state: 'bad', text: 'the record cites block ' + rec.block_height +
           ', which is ahead of the ' + known + ' you supplied. A record cannot name a block that does ' +
-          'not exist yet \u2014 either your height is behind, or this is not genuine.' };
+          'not exist yet: either your height is behind, or this is not genuine.' };
       } else {
         out.known = known;
         out.height = { state: 'ok', text: 'height only: the cited block is not ahead of the height you supplied. ' +
@@ -4206,7 +4203,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       }
     }
     if (!hashRaw){
-      out.hash = { state: 'notdone', text: 'NOT DONE \u2014 no block hash supplied. This is not a pass: nothing ' +
+      out.hash = { state: 'notdone', text: 'NOT DONE: no block hash supplied. This is not a pass: nothing ' +
         'here shows the cited block exists or that the record was not backdated.' };
     } else if (typeof rec.block_hash !== 'string' || !rec.block_hash){
       out.hash = { state: 'bad', text: 'the record carries no block_hash to compare with.' };
@@ -4254,7 +4251,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       // A future record version must read UNSUPPORTED, never INVALID: refusing to judge what you
       // cannot parse is the honest answer, and calling it invalid would imply tampering.
       verdict.className = 'verdict';
-      verdict.textContent = 'UNSUPPORTED — ' + e.message;
+      verdict.textContent = 'UNSUPPORTED: ' + e.message;
       fill(kv, bold('This verifier implements v1.'), ' A newer record needs a newer verifier.');
       return;
     }
@@ -4266,7 +4263,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       let why = '';
       try { verify(wire, sig, pub); } catch (e) { why = e.message; }
       verdict.className = 'verdict';
-      verdict.textContent = '\u25cf ' + state + ' \u2014 could not check. The record, key or signature ' +
+      verdict.textContent = '\u25cf ' + state + ': could not check. The record, key or signature ' +
         'is not in the form the standard requires, so no signature check ran. This is not a pass.';
       fill(kv, bold('signature:'), ' not checked', ...(why ? [' \u00a0 ', bold('reason:'), ' ' + why] : []), BR,
         'Paste the record exactly as published, with all seven fields, and the complete public key and ' +
@@ -4301,7 +4298,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
         rec.block_height + '. ' + ba.height.text];
       if (ageDays !== null && days > 1 && Math.abs(days - ageDays) > Math.max(7, ageDays * 0.5)){
         blockNote.push(' ', tone('That disagrees with the stated date (' +
-          ageDays + ' days) \u2014 worth questioning.', 'bad'));
+          ageDays + ' days), worth questioning.', 'bad'));
       }
     } else {
       blockNote = [BR, bold('block height check:'), ' ',
@@ -4311,16 +4308,16 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       ba.hash.state === 'bad' ? tone(ba.hash.text, 'bad') : ba.hash.text);
     verdict.className = 'verdict ' + (impossible ? 'bad' : (fresh ? 'good' : (sigOK ? '' : 'bad')));
     verdict.textContent = (fresh ? '\u2713 OK' : (sigOK ? '\u25cf ' + state : '\u2717 INVALID')) +
-      ' \u2014 ' + ({
+      ': ' + ({
         OK: 'signature valid, and the record is inside the window',
-        STALE: 'signature valid \u2014 the record has simply aged out. Renewal stopped, or you are looking at an old copy',
+        STALE: 'signature valid; the record has simply aged out. Renewal stopped, or you are looking at an old copy',
         INVALID: 'the signature does not verify for this record and key'
       })[state];
     fill(kv,
       bold('signature:'), ' ', sigOK ? tone('VALID', 'good') : tone('DOES NOT VERIFY', 'bad'),
       ' \u00a0 ', bold('freshness:'), ' ' + (ageDays === null ? 'unreadable date' :
         ageDays + ' day' + (ageDays === 1 ? '' : 's') + ' old, window ' + win +
-        (fresh ? '' : ' — aged out')),
+        (fresh ? '' : ', aged out')),
       ...(asOfRaw ? [' \u00a0 ', bold('judged as of:'), ' ' + asOfRaw] : []), ...blockNote, BR,
       bold('domain:'), ' ' + (rec.domain || '(none)') + ' \u00a0 ', bold('seq:'), ' ' + rec.seq +
       ' \u00a0 ', bold('date:'), ' ' + rec.date, BR,
@@ -4336,7 +4333,7 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
     const adopter = $('fpadopter').value.trim();
     const file = $('fpfile').files[0];
     res.style.display = 'block';
-    if (!adopter){ verdict.className='verdict bad'; verdict.textContent='Adopter is required — it is inside the digest, so an empty one is a different namespace.'; kv.textContent=''; return; }
+    if (!adopter){ verdict.className='verdict bad'; verdict.textContent='Adopter is required: it is inside the digest, so an empty one is a different namespace.'; kv.textContent=''; return; }
     if (!file){ verdict.className='verdict bad'; verdict.textContent='Choose a file to fingerprint.'; kv.textContent=''; return; }
     // A positive integer, typed as decimal digits (SPEC §7 E22). parseInt read "1.5" as 1 and "2x" as
     // 2, so a fraction or a typo was silently checked as some other version.
@@ -4351,8 +4348,8 @@ const SELFTEST = {"brc": {"seed": [{"d": "Hello", "k": "", "h": "696e6b616e2f763
       const match = claim === hex;
       verdict.className = 'verdict ' + (match ? 'good' : 'bad');
       verdict.textContent = match
-        ? 'MATCH — these bytes are the released build for this adopter.'
-        : 'NO MATCH — these bytes are NOT what that fingerprint attests. Do not trust this file.';
+        ? 'MATCH: these bytes are the released build for this adopter.'
+        : 'NO MATCH: these bytes are NOT what that fingerprint attests. Do not trust this file.';
     } else {
       verdict.className = 'verdict';
       verdict.textContent = 'Computed. No claimed fingerprint given, so nothing was compared.';

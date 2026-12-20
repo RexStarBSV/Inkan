@@ -12,7 +12,7 @@ Precedence), and `tools/check_licence_map.py` fails the build if one does not.
 | **Verification path** | the files listed in [NOTICE](NOTICE) — the Python reference, its **JavaScript and Kotlin ports**, the **built verifier page**, and the README and manifest files the packages ship with | [Apache-2.0](LICENSE-VERIFY) | Verify Inkan seals, fingerprints, canaries, and codes in any product, forever, patent grant included. The packages carry this grant: [`inkan-standard` on PyPI](https://pypi.org/project/inkan-standard/) (import name `inkan_standard`) and [`inkan-standard` on npm](https://www.npmjs.com/package/inkan-standard); the PyPI wheel also bundles three of the conformance vector files, under CC0 with `LICENSE-VECTORS`. |
 | **Third-party font** | the material listed in [LICENSE-FONTS](LICENSE-FONTS): the Inkan Sans font embedded in the built web verifier (a renamed subset of IBM Plex Sans), and the subset files it is built from | [SIL OFL 1.1](LICENSE-FONTS) | IBM's work, not ours to license. Excluded from the Licensed Work, so it cannot be swept into the 2030 MIT conversion, and carved out of the page's Apache-2.0 grant. |
 | **Third-party build tooling** | the Gradle wrapper files listed in [LICENSE-GRADLE](LICENSE-GRADLE) | [Apache-2.0](LICENSE-GRADLE), Gradle's | Gradle's own work, committed so the Kotlin gate runs from a clean checkout. Not ours, not BSL, never MIT. |
-| **The Inkan mark** | the material listed in [LICENSE-MARK](LICENSE-MARK): the mark embedded in the built web verifier, and its source artwork | **Not licensed — all rights reserved** ([LICENSE-MARK](LICENSE-MARK)) | Pass the verifier page on unmodified, mark and all; put the mark on nothing else. It is not Apache-2.0, not BSL, and never converts to MIT. |
+| **The Inkan mark** | the material listed in [LICENSE-MARK](LICENSE-MARK): the mark's source artwork, which no distributed page embeds | **Not licensed: all rights reserved** ([LICENSE-MARK](LICENSE-MARK)) | Put the mark on nothing without written permission. It is not Apache-2.0, not BSL, and never converts to MIT. The verifier's logo is the Inkan seal of the word "Inkan", not the mark. |
 | **Everything else** | all other files | [BSL 1.1](LICENSE) | Read, audit, modify, run for yourself, use internally, and share the source with the licence intact. Seal, fingerprint, sign and anchor your own releases and canaries with it. Do **not** use it in production to offer it, or anything derived from it, to others as a product, as part of one, or as a service before the Change Date (2030-07-09), when it converts to MIT. |
 
 ## What third parties can do today
@@ -58,9 +58,9 @@ converts to MIT automatically.
 
 Where a file is named by LICENSE-SPEC, LICENSE-VECTORS, NOTICE (LICENSE-VERIFY), LICENSE-FONTS,
 LICENSE-GRADLE or LICENSE-MARK, those terms govern that file; LICENSE (BSL 1.1) governs everything
-else. No file is named by two of them. Two pieces of material inside an Apache-2.0 file are carved
-out of it and marked in place as SPDX snippets: the embedded font (OFL-1.1) and the embedded mark
-(LicenseRef-Inkan-Mark), both in the two web verifier pages. The BSL body text is byte-faithful to
+else. No file is named by two of them. One piece of material inside an Apache-2.0 file is carved
+out of it and marked in place as an SPDX snippet: the embedded font (OFL-1.1), in the two web
+verifier pages. The BSL body text is byte-faithful to
 the canonical (SPDX) BUSL-1.1 text; the designated files are excluded in the Licensed Work
 parameter, where scope belongs.
 
@@ -115,13 +115,12 @@ None of the licences above grants trademark rights (see Apache-2.0 Section 6 and
 Section 2(b)(2)). Describing a product as implementing or conforming to the Inkan Standard is
 welcome; naming a product or service in a way that implies it IS the Licensor's offering is not.
 
-The Inkan mark also appears inside the distributed web verifier (`web/inkan-verify.html` and its
-body-only variant `web/inkan-verify.artifact.html`), embedded as an inline vector so the page
-identifies its origin when served from a local file, a static host, or an on-chain inscription. That
-inclusion is deliberate and grants nothing beyond `LICENSE-MARK`: the mark is all rights reserved,
-carved out of the page's Apache-2.0 grant (it sits in a `LicenseRef-Inkan-Mark` SPDX snippet), and
-redistributing the verifier verbatim conveys no permission to use the mark on another product or
-service. A derivative that changes the page must remove the mark or replace it with its own.
+The distributed web verifier (`web/inkan-verify.html` and its body-only variant
+`web/inkan-verify.artifact.html`) shows as its logo the Inkan seal of the word "Inkan" (default
+kind), drawn by the reference engine. That seal is not the Inkan mark: anyone can recompute it, it is
+covered by the page's Apache-2.0 grant, and the same image is CC0 as `examples/seals/inkan.png`. The
+mark itself is embedded in no distributed page. The trademark note above still applies: a changed
+page must not present itself as the Licensor's verifier.
 
 **Embedded font.** The web verifier embeds **Inkan Sans**, a subset of IBM Plex Sans (Copyright 2017
 IBM Corp., SIL OFL 1.1). IBM reserves the font name "Plex", and a subset is a Modified Version, so

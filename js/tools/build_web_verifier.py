@@ -19,20 +19,17 @@ def _b64(path: pathlib.Path) -> str:
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-# THE BRAND INPUTS ARE NOT IN EVERY DISTRIBUTION. The mark is not licensed (LICENSE-MARK) and its
-# source artwork, with the font subsets below, stays in the Licensor's source repository. The built
+# THE BRAND INPUTS ARE NOT IN EVERY DISTRIBUTION. The font subsets below stay in the Licensor's
+# source repository. The built
 # pages in web/ ARE the published artifacts; this builder regenerates them. Run from a tree that
 # lacks the inputs, it stops here and says why, rather than failing on the first file it opens.
 _FONT_FILES = [("fonts", "InkanSans-%s.subset.ttf" % w) for w in ("Regular", "SemiBold", "Bold")]
-_ICON_FILE = "icon_inkan.svg"
-_missing = [str(BRAND.joinpath(*f)) for f in _FONT_FILES + [(_ICON_FILE,)]
-            if not BRAND.joinpath(*f).is_file()]
+_missing = [str(BRAND.joinpath(*f)) for f in _FONT_FILES if not BRAND.joinpath(*f).is_file()]
 if _missing:
     raise SystemExit(
         "build_web_verifier: cannot rebuild the page here -- its brand inputs are absent:\n  "
         + "\n  ".join(_missing) + "\n"
-        "The Inkan mark is not licensed for reuse (LICENSE-MARK), so its source artwork and the\n"
-        "font subsets it is built with are not part of this distribution. The pages in web/ are\n"
+        "The font subsets the page is built with are not part of this distribution. The pages in web/ are\n"
         "the published, self-verifying artifacts; check them with\n"
         "  node js/tools/check_web_verifier.mjs web/inkan-verify.html\n"
         "  python3 tools/emit_sidecar_seal.py --check web/inkan-verify.html")
@@ -75,14 +72,20 @@ FONT_FACES = ("/* SPDX-SnippetBegin */\n"
                   for weight, f in zip((400, 600, 700), _FONT_FILES))
               + "\n/* SPDX-SnippetEnd */")
 
-# The mark, inside an SPDX snippet of its own: it is NOT licensed by the page's Apache-2.0 grant, or
-# by anything else here (LICENSE-MARK). Comments in the source SVG (its own licence header) are
-# dropped, because the snippet states the licence for the embedded copy.
-ICON_SVG = ("<!-- SPDX-SnippetBegin --><!-- SPDX-License-Identifier: LicenseRef-Inkan-Mark -->"
-            "<!-- SPDX-SnippetCopyrightText: 2026 RexStarBSV -->"
-            + re.sub(r"\s+", " ", re.sub(r"<!--.*?-->", "", (BRAND / _ICON_FILE).read_text(),
-                                         flags=re.S)).strip()
-            + "<!-- SPDX-SnippetEnd -->")
+# The logo is the Inkan seal of the word "Inkan" under the default (empty) kind: the same seal as
+# examples/seals/inkan.png, drawn here by the reference engine at scale 1, untagged, so it is
+# canonical and anyone can recompute it. It is part of the page, under the page's Apache-2.0 grant.
+LOGO_DATA, LOGO_KIND = "Inkan", ""
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "python"))
+from inkan_standard import seal as _seal  # noqa: E402
+from inkan_standard.seed import inkan_code as _inkan_code, inkan_digest as _inkan_digest  # noqa: E402
+LOGO_CODE = _inkan_code(LOGO_DATA, LOGO_KIND)
+if LOGO_CODE != "ik12f16016e5dd60785570b64c1438c213b1467d0f9a085727fe78391484ad586e2":
+    raise SystemExit("FATAL: the logo seal's code is not the published Inkan logo code: %s" % LOGO_CODE)
+LOGO_PNG = _seal.seal_png(_inkan_digest(LOGO_DATA, LOGO_KIND), kind=LOGO_KIND, scale=1, tag=False)
+LOGO_IMG = ('<img class="logo" width="64" height="64" alt="Inkan logo: the Inkan seal of the word Inkan" '
+            'src="data:image/png;base64,%s">' % base64.b64encode(LOGO_PNG).decode("ascii"))
 
 
 def strip_module(text: str) -> str:
@@ -173,13 +176,13 @@ BRC145 = {
         {"d": _A, "k": "address", "h": "ik112cf1aaca7ef50793d990e94c9ae889af6f9e8fdfc28b2f9a72d4028bde05dcd",
          "w": "TV2 anchor of a typed address (reserved kind)"},
         {"d": "X", "k": "address", "h": "ik1b49a32c4d99c6b80b331223166711da0a91105d1aea989430b8dc22e073c97fd",
-         "w": "TV5 (address,X) — length prefix keeps the boundary unambiguous"},
+         "w": "TV5 (address,X): length prefix keeps the boundary unambiguous"},
         {"d": "addressX", "k": "", "h": "ik13780ad6190697cc754df1159766f9c9781aa610529d0654a197a9a31c691a7f7",
-         "w": "TV5 ('',addressX) — must NOT collide with the line above"},
+         "w": "TV5 ('',addressX): must NOT collide with the line above"},
         {"d": "x", "k": "caf\u00e9", "h": "ik188858a890fa01bf5a463e0e4ca0181d18fe261f34799fe5c5d0ab76e0647f6af",
-         "w": "TV4 kind as NFC — normalises before hashing"},
+         "w": "TV4 kind as NFC: normalises before hashing"},
         {"d": "x", "k": "cafe\u0301", "h": "ik188858a890fa01bf5a463e0e4ca0181d18fe261f34799fe5c5d0ab76e0647f6af",
-         "w": "TV4 same kind as NFD — must give the identical anchor"},
+         "w": "TV4 same kind as NFD: must give the identical anchor"},
     ],
     "kind": [
         {"k": "", "h": [48, 2, 63], "w": "TV1 reserved kind '' resolves to (cells,k,motif)"}, {"k": "address", "h": [72, 1, 51], "w": "TV2 reserved kind, tier t1"},
@@ -204,7 +207,7 @@ BRC145 = {
          "w": "TV6 fingerprint under adopter acme"},
         {"p": "build-bytes-v1", "a": "otherapp", "v": 1,
          "h": "1847961553e04828204efb7322f1763b8ade6faa14f6f78e30b43957a0c24ab1",
-         "w": "TV6 same payload, different adopter — must differ"},
+         "w": "TV6 same payload, different adopter: must differ"},
     ],
 }
 
@@ -218,7 +221,7 @@ for v in _vec["sampled"]:
 # came to read a confident 7/7 while quietly testing one kind fewer than intended.
 _missing = [k for k in _want if k not in _seen]
 if _missing:
-    raise SystemExit("FATAL: no seal vector for kind(s) %r — self-test coverage would silently shrink" % _missing)
+    raise SystemExit("FATAL: no seal vector for kind(s) %r: self-test coverage would silently shrink" % _missing)
 
 # END-TO-END vectors: raw data -> anchor -> pixels. Without these the self-test exercises only the
 # RENDERER; the anchor construction that is the point of the standard goes unchecked, and a page
@@ -229,7 +232,7 @@ _anchor = [{"d": v["data_utf8"], "k": v["kind"], "s": v["seed_hex"], "h": v["rgb
 _fp = [{"p": v["payload_utf8"], "a": v["adopter"], "v": v["version"], "h": v["digest_hex"]}
        for v in _e2e["fingerprint"]]
 if not (_anchor and _fp and _render):
-    raise SystemExit("FATAL: empty self-test group — the page would report a pass over nothing")
+    raise SystemExit("FATAL: empty self-test group: the page would report a pass over nothing")
 
 # TEXT AND THE BROWSER'S UNICODE DATABASE (SPEC §1 E14). The page refuses text holding a code point its
 # character check (\p{Cn}) does not know, and normalises the rest with String.prototype.normalize. That
@@ -251,10 +254,10 @@ SELFTEST_JS = ("const SELFTEST = " + _json.dumps(
 
 # The BUILT PAGE is Apache-2.0 (NOTICE), not BSL. It embeds the Apache-2.0 engine and is meant to be
 # inscribed on chain and run by strangers, so a licence forbidding redistribution in a product could
-# not describe what this artifact is for. The BUILDER stays BSL — it is release tooling.
+# not describe what this artifact is for. The BUILDER stays BSL: it is release tooling.
 HTML = r'''<!doctype html>
 <!--
-  Inkan Generator & Verifier — the reference verification surface for BRC-145.
+  Inkan Generator & Verifier: the reference verification surface for BRC-145.
   Source, licence documents and this page's published values: https://github.com/RexStarBSV/Inkan
 
   SPDX-License-Identifier: Apache-2.0
@@ -266,16 +269,14 @@ HTML = r'''<!doctype html>
   inscribe it. It is designed to be a single self-contained file precisely so that it can outlive
   the site it came from.
 
-  Two parts of it are NOT covered by this page's Apache-2.0 grant, and each is marked in place as an
-  SPDX snippet:
-  - the embedded font, Inkan Sans: a Modified Version of IBM Plex Sans (subset, and renamed because
-    "Plex" is a Reserved Font Name), Copyright 2017 IBM Corp., under the SIL Open Font License 1.1
-    (http://scripts.sil.org/OFL; the full licence text is reproduced with the font data below).
-    It is IBM's work, not endorsed by IBM.
-  - the Inkan mark, the seal-ring logo at the top of the page: (c) 2026 RexStarBSV, all rights
-    reserved, licensed by nothing here (see LICENSE-MARK in the repository above). You may pass
-    this page on unmodified with the mark in it; a changed page must remove the mark or replace it
-    with your own.
+  One part of it is NOT covered by this page's Apache-2.0 grant, and it is marked in place as an
+  SPDX snippet: the embedded font, Inkan Sans, a Modified Version of IBM Plex Sans (subset, and
+  renamed because "Plex" is a Reserved Font Name), Copyright 2017 IBM Corp., under the SIL Open Font
+  License 1.1 (http://scripts.sil.org/OFL; the full licence text is reproduced with the font data
+  below). It is IBM's work, not endorsed by IBM.
+
+  The logo at the top of the page is the Inkan seal of the word "Inkan" (default kind), which anyone
+  can recompute with this page; it is covered by the page's grant like the rest of it.
 
   The wider Inkan repository is multi-licence and most of it is NOT Apache-2.0; its NOTICE and
   LICENSING.md give the full map.
@@ -300,8 +301,7 @@ body{margin:0;background:var(--bg);color:var(--ink);padding:40px 18px 80px;
 h1{font-size:clamp(24px,4vw,32px);margin:10px 0 0;letter-spacing:-.02em}
 .dek{color:var(--dim);max-width:60ch;margin-top:8px}
 .lockup{display:flex;align-items:center;gap:16px}
-.mark{display:block;width:64px;height:64px;flex:0 0 64px}
-.mark svg{display:block;width:100%;height:100%}
+.logo{display:block;width:64px;height:64px;flex:0 0 64px}
 .vtag{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;
  color:var(--bg);background:var(--accent);padding:5px 8px}
 .card{background:var(--panel);border:1px solid var(--line);padding:22px}
@@ -395,15 +395,15 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 <body>
 <div class="wrap">
 <header>
-  <div class="lockup"><span class="mark">__ICON__</span><span class="eyebrow">Inkan Generator &amp; Verifier</span><span class="vtag">V__VERSION__</span></div>
-  <h1>Generate or verify an Inkan — trust nothing, recompute everything</h1>
+  <div class="lockup">__LOGO__<span class="eyebrow">Inkan Generator &amp; Verifier</span><span class="vtag">V__VERSION__</span></div>
+  <h1>Generate or verify an Inkan: trust nothing, recompute everything</h1>
   <p class="dek">An Inkan is a permanent fingerprint of a piece of content, together with a picture
   of that fingerprint. This page is the reference verifier for the standard that defines them,
   <b>BRC-145</b>, and it is the whole implementation: everything below is computed here, on this
   device.</p>
   <p class="dek">Enter a <code>(data, kind)</code> pair and this page renders its canonical seal and
-  its <code>ik1</code> code — the fingerprint written as text, always <code>ik1</code> followed by
-  64 hex characters: that is <b>generation</b>. Add a seal image you were
+  its <code>ik1</code> code (the fingerprint written as text, always <code>ik1</code> followed by
+  64 hex characters): that is <b>generation</b>. Add a seal image you were
   shown and the same render is compared to it pixel-for-pixel: that is <b>verification</b>. A phishing
   lookalike fails, because it is not the byte-exact render. Both are the same computation, which is why
   they cannot disagree. No network, no server, no storage: it runs from a local file, a static host, or
@@ -420,27 +420,27 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </header>
 
 <div class="card">
-  <h2>Content anchor — typed commitment &amp; seal</h2>
+  <h2>Content anchor: typed commitment &amp; seal</h2>
   <p class="dek cardnote">The first layer of the standard. A <code>(data, kind)</code> pair commits to
   <i>typed</i> content: the kind is folded into the digest, so a seal over an address and a seal over a
   contract can never collide even when the underlying bytes are identical. Enter a pair to generate its
   anchor and seal; add the seal image someone showed you to check it pixel-for-pixel.</p>
   <p class="dek cardnote"><b>Peer-to-peer identity checks.</b> Two parties who should be holding the
   same key, address or handle can each seal it and compare: a mismatch is visible at once. Define your
-  own kind — <code>yourapp:member</code> — and that comparison can never be confused with another
+  own kind (<code>yourapp:member</code>) and that comparison can never be confused with another
   application's, because the kind is inside the digest. Per §9 of the standard, treat a visual match as
   a <i>tamper-notice channel only</i>: it is never sufficient authentication for a value-at-risk
-  decision, and a GENUINE verdict requires the full 32-byte digest — which is what the seal-image
+  decision, and a GENUINE verdict requires the full 32-byte digest, which is what the seal-image
   comparison below actually does.</p>
   <p class="dek cardnote"><b>Tiers.</b> A kind may carry <code>@t1</code>, <code>@t2</code> or
   <code>@t3</code>, choosing how many cells the seal draws: <b>72, 48 or 24</b>. More cells means more
-  visible entropy and a costlier visual forgery — roughly <b>2<sup>79.5</sup></b> distinct seals at T1,
+  visible entropy and a costlier visual forgery: roughly <b>2<sup>79.5</sup></b> distinct seals at T1,
   <b>2<sup>55.5</sup></b> at T2 and <b>2<sup>31.5</sup></b> at T3. Reserved kinds have a fixed tier
   (<code>address</code> is T1, <code>code</code> is T3). <b>Any other string defaults to T2</b>, and so
   does an unrecognised suffix: <code>@t4</code> is not a tier, so <code>thing@t4</code> is simply a kind
   whose name ends in "@t4", still at T2. Tier changes the picture only. The anchor is the full 32-byte
   digest at every tier, which is why T3's findable <i>image</i> collisions are a documented design
-  choice rather than a weakness — the digest is what commits, never the picture.</p>
+  choice rather than a weakness: the digest is what commits, never the picture.</p>
   <div class="gen">
     <figure class="live" id="live">
       <a id="sealLink" download title="Save this seal as a tagged PNG"><canvas id="cvExpected" width="224" height="224" aria-hidden="true"></canvas><img id="imExpected" alt="Your Inkan seal for the data and kind below" style="display:none"></a>
@@ -463,13 +463,13 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
       <p class="fieldnote" id="datanote"></p>
     </div>
     <div class="kindcol">
-      <label for="kindsel">Kind — what the data is</label>
+      <label for="kindsel">Kind: what the data is</label>
       <select id="kindsel"></select>
       <input type="text" id="kind" value="address" autocomplete="off"
              placeholder="any kind; add @t1/@t2/@t3 for tier">
     </div>
   </div>
-  <label for="file">Seal image to compare (optional PNG — leave empty to generate only)</label>
+  <label for="file">Seal image to compare (optional PNG; leave empty to generate only)</label>
   <input type="file" id="file" accept="image/png">
   <div class="row">
     <button id="go">Compare seal image</button>
@@ -489,10 +489,10 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </div>
 
 <div class="card" id="avcard">
-  <h2>Avalanche — why a lookalike cannot be grown from yours</h2>
+  <h2>Avalanche: why a lookalike cannot be grown from yours</h2>
   <p class="dek cardnote">The seal above is not a picture of your data, it is a picture of its digest,
   so neighbouring inputs are not neighbouring images. This flips <b>every single bit</b> of whatever is
-  in the sealed-data field, recomputes the cells each time, and reports the <b>fewest</b> that moved —
+  in the sealed-data field, recomputes the cells each time, and reports the <b>fewest</b> that moved:
   the best an attacker could hope for by nudging the input. The worst case is drawn beside yours, so
   you can see that even the least dramatic single-bit neighbour is unmistakable.</p>
   <div class="row"><button id="avgo">Flip every bit of the current data</button></div>
@@ -509,7 +509,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </div>
 
 <div class="card">
-  <h2>Code fingerprint — software &amp; build provenance</h2>
+  <h2>Code fingerprint: software &amp; build provenance</h2>
   <p class="dek cardnote">The second layer of the standard. A release publishes the
   fingerprint of the exact bytes it shipped; you recompute it here from the file you actually hold. A
   match proves the code you are running is the code that was released. Different adopters get different
@@ -536,14 +536,14 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
 </div>
 
 <div class="card">
-  <h2>Warrant canary — is the operator still uncompromised?</h2>
+  <h2>Warrant canary: is the operator still uncompromised?</h2>
   <p class="dek cardnote">The third layer of the standard. A canary is a signed, freshness-proofed
   statement that the publisher has not
   been compromised or coerced. <b>Absence, staleness or a bad signature is the warning.</b> The record
   embeds a recent block height and hash, so it cannot have been signed before that block existed. This
   page verifies only: it holds no key and can sign nothing.</p>
   <p class="dek cardnote"><b>How to use it.</b>
-  <b>1.</b> Get the publisher's public key from somewhere you <i>already</i> trust — pinned in an app
+  <b>1.</b> Get the publisher's public key from somewhere you <i>already</i> trust: pinned in an app
   you installed earlier, a previous release, or handed to you in person. Taking the key from the same
   page that serves the canary proves nothing, because whoever controls that page controls both.
   <b>2.</b> Fetch their latest canary record and signature from wherever they anchor it. On-chain is
@@ -553,23 +553,23 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
   <b>4.</b> Read the verdict, and sanity-check the record yourself: <code>seq</code> should be higher
   than the last one you saw, and <code>block_height</code> should be recent.</p>
   <p class="dek cardnote"><b>What the verdicts mean.</b>
-  <b>OK</b> — signed by that key and inside the freshness window.
-  <b>STALE</b> — the signature is good but the record is old. The publisher has stopped renewing;
+  <b>OK</b>: signed by that key and inside the freshness window.
+  <b>STALE</b>: the signature is good but the record is old. The publisher has stopped renewing;
   that is a warning, not a pass.
-  <b>INVALID</b> — the signature does not verify. Wrong key, altered record, or forgery.
-  <b>UNSUPPORTED</b> — a newer record version than this page implements. Get a newer verifier; it is
+  <b>INVALID</b>: the signature does not verify. Wrong key, altered record, or forgery.
+  <b>UNSUPPORTED</b>: a newer record version than this page implements. Get a newer verifier; it is
   not a finding against the publisher.
-  <b>MALFORMED</b> — the record, key or signature is not in the form the standard requires, so the
+  <b>MALFORMED</b>: the record, key or signature is not in the form the standard requires, so the
   signature could not be checked at all. Usually a truncated paste. It is not a pass, and not
   evidence of forgery.
   And the one no button can show you: <b>nothing to check at all.</b> If a canary you expect is simply
-  missing, that is the loudest result of all — the design assumes silence is what a coerced
+  missing, that is the loudest result of all: the design assumes silence is what a coerced
   publisher is able to produce.</p>
-  <p class="dek cardnote">This checks <b>any publisher's</b> canary — paste theirs below. Nothing
+  <p class="dek cardnote">This checks <b>any publisher's</b> canary: paste theirs below. Nothing
   here is specific to Inkan or to any one project.
   <a href="#" id="cnexample">Load the BRC-145 example</a> if you would rather see it work first; that
   record is dated 2026-06-30 and will read STALE once it ages past the 35-day window, which is itself
-  worth seeing — it is what a canary nobody renewed looks like.</p>
+  worth seeing: it is what a canary nobody renewed looks like.</p>
   <label for="cnrec">Canary record, exactly as published (canonical JSON)</label>
   <textarea id="cnrec" rows="5" spellcheck="false"></textarea>
   <p class="dek cardnote">Paste the record exactly as the publisher published it. The standard fixes
@@ -602,7 +602,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 5
   <input type="text" id="cnhash" autocomplete="off" spellcheck="false">
   <p class="dek cardnote">The record cites a block height and hash, which is what stops it being
   backdated: it cannot have been signed before that block existed. Checking that needs a fact about
-  the chain, and this page never goes online — so bring one. Enter a height you trust, from your own
+  the chain, and this page never goes online, so bring one. Enter a height you trust, from your own
   node or a wallet, and the arithmetic happens here. To check the hash the record cites, paste the hash of that same block
   as your own node or a block explorer you trust reports it, and this page compares the two. A
   mismatch is a loud failure. Leave the hash blank and the block-hash check is shown as <b>not
@@ -632,7 +632,7 @@ generated from the reference engine · self-contained &amp; inscription-ready</p
 </div>
 
 <script>
-// ==== canonical Inkan engine (inlined from Inkan/js/src — DO NOT EDIT; regenerate) ====
+// ==== canonical Inkan engine (inlined from Inkan/js/src; DO NOT EDIT, regenerate) ====
 __ENGINE__
 // ==== verifier UI ====
 (function(){
@@ -1066,24 +1066,24 @@ __ENGINE__
     const q = s => { s = String(s); return JSON.stringify(s.length > 16 ? s.slice(0, 15) + '\u2026' : s); };
     const kinds = a => a.map(v => v.k === '' ? "''" : v.k).join(' ');
     const lines = [pass + ' of ' + total + ' checks, recomputed on every load.', '',
-                   'TEXT \u2014 this browser\'s character database is ' + $('univer').textContent + '. ' +
+                   'TEXT: this browser\'s character database is ' + $('univer').textContent + '. ' +
                    uniPass + ' of ' + uniTotal + ' Unicode checks agree' + (textProblem
                      ? ': ' + textProblem + ', so non-ASCII text is refused here.' : ' (character check and normaliser).'), '',
-                   'PUBLISHED IN BRC-145 (apps/0145.md) \u2014 ' + brcTotal + ':'];
-    for (const v of SELFTEST.brc.seed) lines.push('  seed ' + q(v.d) + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.code) lines.push('  code ' + q(v.d) + ' ' + q(v.k) + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.kind) lines.push('  kind ' + q(v.k) + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.fp)   lines.push('  fp ' + q(v.p) + ' @' + v.a + ' \u2014 ' + v.w);
-    for (const v of SELFTEST.brc.canary) lines.push('  canary ' + v.r.domain + ' seq' + v.r.seq + ' \u2014 ' + v.w);
-    lines.push('', 'OWN CORPUS \u2014 ' + (total - brcTotal) + ':',
-      '  end-to-end \u00d7' + SELFTEST.anchor.length + ' \u2014 data \u2192 anchor bytes \u2192 pixels (' +
+                   'PUBLISHED IN BRC-145 (apps/0145.md), ' + brcTotal + ':'];
+    for (const v of SELFTEST.brc.seed) lines.push('  seed ' + q(v.d) + ': ' + v.w);
+    for (const v of SELFTEST.brc.code) lines.push('  code ' + q(v.d) + ' ' + q(v.k) + ': ' + v.w);
+    for (const v of SELFTEST.brc.kind) lines.push('  kind ' + q(v.k) + ': ' + v.w);
+    for (const v of SELFTEST.brc.fp)   lines.push('  fp ' + q(v.p) + ' @' + v.a + ': ' + v.w);
+    for (const v of SELFTEST.brc.canary) lines.push('  canary ' + v.r.domain + ' seq' + v.r.seq + ': ' + v.w);
+    lines.push('', 'OWN CORPUS, ' + (total - brcTotal) + ':',
+      '  end-to-end \u00d7' + SELFTEST.anchor.length + ': data \u2192 anchor bytes \u2192 pixels (' +
         kinds(SELFTEST.anchor) + ')',
-      '  render \u00d7' + SELFTEST.render.length + ' \u2014 pinned digest \u2192 pinned pixels, every cell profile',
-      '  fingerprint \u00d7' + SELFTEST.fp.length + ' \u2014 adopter-namespaced digests',
-      '  png \u00d72 \u2014 chunks exactly IHDR,PLTE,IDAT,IEND',
-      '  png decoder \u00d73 \u2014 reads the seal back; refuses a bad CRC and a cICP chunk',
-      '  unicode \u00d7' + SELFTEST.unicode.accept.length + ' \u2014 text and adopter names every database knows (SPEC \u00a71)',
-      '  canary negatives \u00d72 \u2014 tampered record and corrupted signature must be rejected',
+      '  render \u00d7' + SELFTEST.render.length + ': pinned digest \u2192 pinned pixels, every cell profile',
+      '  fingerprint \u00d7' + SELFTEST.fp.length + ': adopter-namespaced digests',
+      '  png \u00d72: chunks exactly IHDR,PLTE,IDAT,IEND',
+      '  png decoder \u00d73: reads the seal back; refuses a bad CRC and a cICP chunk',
+      '  unicode \u00d7' + SELFTEST.unicode.accept.length + ': text and adopter names every database knows (SPEC \u00a71)',
+      '  canary negatives \u00d72: tampered record and corrupted signature must be rejected',
       '', 'PNG bytes are never compared: BRC-145 makes decoded RGB the',
       'invariant, deflate output being per-implementation.',
       'Verification only: this page holds no key and can sign nothing.');
@@ -1103,10 +1103,10 @@ __ENGINE__
     $('selftest').textContent = ok
       ? ('self-test ✓ ' + pass + '/' + total + ' vectors · ' + brcPass + ' published in BRC-145' +
          (textProblem ? ' · non-ASCII text refused in this browser' : ''))
-      : ('self-test FAILED ' + pass + '/' + total + ' vectors — do not trust this page');
+      : ('self-test FAILED ' + pass + '/' + total + ' vectors: do not trust this page');
     $('selftest').style.color = ok ? 'var(--good)' : 'var(--bad)';
   } catch(e){
-    $('selftest').textContent = 'self-test ✗ engine error — do not trust this page';
+    $('selftest').textContent = 'self-test ✗ engine error: do not trust this page';
     $('selftest').style.color = 'var(--bad)';
   }
 
@@ -1245,7 +1245,7 @@ __ENGINE__
       if (p.tooLarge){ ok=null; summary='Genuine seal recomputed above. The presented file could not be checked: '+p.tooLarge+'.'; }
       else if (p.rejected){
         ok=false;
-        summary='REJECTED — '+p.rejected+'.'+(p.size ? ' A screenshot or resized copy cannot be byte-compared (that strictness is what defeats look-alikes); compare it by eye to the genuine seal above, or present the original seal PNG (224×224, or an exact integer multiple).' : '');
+        summary='REJECTED: '+p.rejected+'.'+(p.size ? ' A screenshot or resized copy cannot be byte-compared (that strictness is what defeats look-alikes); compare it by eye to the genuine seal above, or present the original seal PNG (224×224, or an exact integer multiple).' : '');
       } else {
         // Only a file the profile accepts is read for its embedded tag, which is a hint and never trusted.
         embedded = readTag(fileBytes);
@@ -1253,8 +1253,8 @@ __ENGINE__
         drawRGB($('cvGot'), p); figGot.style.display='';
         presentedHex = toHex(sha256(p.pixels)); presentedSize = p.size;
         ok = presentedHex === rgbHex;
-        summary = ok ? 'GENUINE — presented seal is the exact render for this (data, kind)'
-                     : 'MISMATCH — presented seal is NOT the genuine render (possible lookalike)';
+        summary = ok ? 'GENUINE: presented seal is the exact render for this (data, kind)'
+                     : 'MISMATCH: presented seal is NOT the genuine render (possible lookalike)';
       }
     } else {
       summary = 'Recomputed the canonical seal shown above. Choose a seal image and press Compare to check one.';
@@ -1271,7 +1271,7 @@ __ENGINE__
       bold('code:'), ' '+code, BR,
       bold('genuine RGB sha256:'), ' '+rgbHex,
       ...(presentedHex ? [BR, bold('presented RGB sha256:'), ' '+presentedHex+' ('+presentedSize+')'] : []),
-      ...(embedded && embedded.code ? [BR, bold('embedded code (untrusted):'), ' '+embedded.code+' — ',
+      ...(embedded && embedded.code ? [BR, bold('embedded code (untrusted):'), ' '+embedded.code+', ',
         embedded.code===code ? tone('matches', 'good') : tone('DOES NOT MATCH recomputed', 'bad')] : []));
 
     lastReport = Object.assign({report:'inkan-verification', verifier_version:'V__VERSION__', seal_version:SEAL_VERSION,
@@ -1417,7 +1417,7 @@ __ENGINE__
     verdict.className = 'verdict';
     if (!base.length){
       verdict.className = 'verdict';
-      verdict.textContent = 'Nothing to flip yet — type into the sealed-data field above.';
+      verdict.textContent = 'Nothing to flip yet: type into the sealed-data field above.';
       $('figAv1').style.display = 'none';
       fill(kv, 'An empty input has no bits, so there are no neighbours to compare. Any value ' +
                'works: an address, a name, a sentence.');
@@ -1452,10 +1452,10 @@ __ENGINE__
     fill(kv,
       bold('kind:'), ' ' + (kind || '(generic)') + ' \u00a0 ', bold('cells:'), ' ' + cells + ' \u00a0 ',
       bold('bits flipped:'), ' ' + n + (base.length > nBytes ? ' (first 64 bytes)' : ''), BR,
-      bold('cells changed \u2014 fewest:'), ' ' + min + ' \u00a0 ', bold('mean:'), ' ' + (sum / n).toFixed(1) +
+      bold('cells changed, fewest:'), ' ' + min + ' \u00a0 ', bold('mean:'), ' ' + (sum / n).toFixed(1) +
       ' \u00a0 ', bold('most:'), ' ' + max, BR,
       'The right-hand seal is the FEWEST-change case, so every other single-bit edit differs more. ' +
-      'A seal is a picture of the digest, not of the data \u2014 which is why similar inputs do not ' +
+      'A seal is a picture of the digest, not of the data, which is why similar inputs do not ' +
       'produce similar images, and a lookalike cannot be approached by nudging.');
   }
   $('avgo').onclick = runAvalanche;
@@ -1486,7 +1486,7 @@ __ENGINE__
         out.impossible = true;
         out.height = { state: 'bad', text: 'the record cites block ' + rec.block_height +
           ', which is ahead of the ' + known + ' you supplied. A record cannot name a block that does ' +
-          'not exist yet \u2014 either your height is behind, or this is not genuine.' };
+          'not exist yet: either your height is behind, or this is not genuine.' };
       } else {
         out.known = known;
         out.height = { state: 'ok', text: 'height only: the cited block is not ahead of the height you supplied. ' +
@@ -1494,7 +1494,7 @@ __ENGINE__
       }
     }
     if (!hashRaw){
-      out.hash = { state: 'notdone', text: 'NOT DONE \u2014 no block hash supplied. This is not a pass: nothing ' +
+      out.hash = { state: 'notdone', text: 'NOT DONE: no block hash supplied. This is not a pass: nothing ' +
         'here shows the cited block exists or that the record was not backdated.' };
     } else if (typeof rec.block_hash !== 'string' || !rec.block_hash){
       out.hash = { state: 'bad', text: 'the record carries no block_hash to compare with.' };
@@ -1542,7 +1542,7 @@ __ENGINE__
       // A future record version must read UNSUPPORTED, never INVALID: refusing to judge what you
       // cannot parse is the honest answer, and calling it invalid would imply tampering.
       verdict.className = 'verdict';
-      verdict.textContent = 'UNSUPPORTED — ' + e.message;
+      verdict.textContent = 'UNSUPPORTED: ' + e.message;
       fill(kv, bold('This verifier implements v1.'), ' A newer record needs a newer verifier.');
       return;
     }
@@ -1554,7 +1554,7 @@ __ENGINE__
       let why = '';
       try { verify(wire, sig, pub); } catch (e) { why = e.message; }
       verdict.className = 'verdict';
-      verdict.textContent = '\u25cf ' + state + ' \u2014 could not check. The record, key or signature ' +
+      verdict.textContent = '\u25cf ' + state + ': could not check. The record, key or signature ' +
         'is not in the form the standard requires, so no signature check ran. This is not a pass.';
       fill(kv, bold('signature:'), ' not checked', ...(why ? [' \u00a0 ', bold('reason:'), ' ' + why] : []), BR,
         'Paste the record exactly as published, with all seven fields, and the complete public key and ' +
@@ -1589,7 +1589,7 @@ __ENGINE__
         rec.block_height + '. ' + ba.height.text];
       if (ageDays !== null && days > 1 && Math.abs(days - ageDays) > Math.max(7, ageDays * 0.5)){
         blockNote.push(' ', tone('That disagrees with the stated date (' +
-          ageDays + ' days) \u2014 worth questioning.', 'bad'));
+          ageDays + ' days), worth questioning.', 'bad'));
       }
     } else {
       blockNote = [BR, bold('block height check:'), ' ',
@@ -1599,16 +1599,16 @@ __ENGINE__
       ba.hash.state === 'bad' ? tone(ba.hash.text, 'bad') : ba.hash.text);
     verdict.className = 'verdict ' + (impossible ? 'bad' : (fresh ? 'good' : (sigOK ? '' : 'bad')));
     verdict.textContent = (fresh ? '\u2713 OK' : (sigOK ? '\u25cf ' + state : '\u2717 INVALID')) +
-      ' \u2014 ' + ({
+      ': ' + ({
         OK: 'signature valid, and the record is inside the window',
-        STALE: 'signature valid \u2014 the record has simply aged out. Renewal stopped, or you are looking at an old copy',
+        STALE: 'signature valid; the record has simply aged out. Renewal stopped, or you are looking at an old copy',
         INVALID: 'the signature does not verify for this record and key'
       })[state];
     fill(kv,
       bold('signature:'), ' ', sigOK ? tone('VALID', 'good') : tone('DOES NOT VERIFY', 'bad'),
       ' \u00a0 ', bold('freshness:'), ' ' + (ageDays === null ? 'unreadable date' :
         ageDays + ' day' + (ageDays === 1 ? '' : 's') + ' old, window ' + win +
-        (fresh ? '' : ' — aged out')),
+        (fresh ? '' : ', aged out')),
       ...(asOfRaw ? [' \u00a0 ', bold('judged as of:'), ' ' + asOfRaw] : []), ...blockNote, BR,
       bold('domain:'), ' ' + (rec.domain || '(none)') + ' \u00a0 ', bold('seq:'), ' ' + rec.seq +
       ' \u00a0 ', bold('date:'), ' ' + rec.date, BR,
@@ -1624,7 +1624,7 @@ __ENGINE__
     const adopter = $('fpadopter').value.trim();
     const file = $('fpfile').files[0];
     res.style.display = 'block';
-    if (!adopter){ verdict.className='verdict bad'; verdict.textContent='Adopter is required — it is inside the digest, so an empty one is a different namespace.'; kv.textContent=''; return; }
+    if (!adopter){ verdict.className='verdict bad'; verdict.textContent='Adopter is required: it is inside the digest, so an empty one is a different namespace.'; kv.textContent=''; return; }
     if (!file){ verdict.className='verdict bad'; verdict.textContent='Choose a file to fingerprint.'; kv.textContent=''; return; }
     // A positive integer, typed as decimal digits (SPEC §7 E22). parseInt read "1.5" as 1 and "2x" as
     // 2, so a fraction or a typo was silently checked as some other version.
@@ -1639,8 +1639,8 @@ __ENGINE__
       const match = claim === hex;
       verdict.className = 'verdict ' + (match ? 'good' : 'bad');
       verdict.textContent = match
-        ? 'MATCH — these bytes are the released build for this adopter.'
-        : 'NO MATCH — these bytes are NOT what that fingerprint attests. Do not trust this file.';
+        ? 'MATCH: these bytes are the released build for this adopter.'
+        : 'NO MATCH: these bytes are NOT what that fingerprint attests. Do not trust this file.';
     } else {
       verdict.className = 'verdict';
       verdict.textContent = 'Computed. No claimed fingerprint given, so nothing was compared.';
@@ -1662,7 +1662,7 @@ out.parent.mkdir(exist_ok=True)
 full = (HTML.replace("__ENGINE__", engine + "\n" + SELFTEST_JS)
             .replace("__VERSION__", VERIFIER_VERSION)
             .replace("__FONTS__", FONT_FACES)
-            .replace("__ICON__", ICON_SVG))
+            .replace("__LOGO__", LOGO_IMG))
 out.write_text(full)
 print(f"wrote {out}  ({out.stat().st_size/1024:.0f} KB)")
 
@@ -1679,20 +1679,18 @@ art = pathlib.Path(__file__).resolve().parents[2] / "web" / "inkan-verify.artifa
 # or re-hosted copy must still state what it is licensed under, so re-emit the notice here.
 _LIC = (
     "<!--\n"
-    "  Inkan Generator & Verifier \u2014 the reference verification surface for BRC-145.\n"
+    "  Inkan Generator & Verifier: the reference verification surface for BRC-145.\n"
     "  Source, licence documents and this page's published values: https://github.com/RexStarBSV/Inkan\n\n"
     "  SPDX-License-Identifier: Apache-2.0\n"
     "  SPDX-FileCopyrightText: 2026 RexStarBSV\n\n"
     "  Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0):\n"
     "  verify Inkan codes and seals, and generate your own, in any product, commercial or not,\n"
     "  forever, patent grant included. Copy it, host it, inscribe it.\n\n"
-    "  NOT covered by this grant, each marked in place as an SPDX snippet: the embedded font, Inkan\n"
+    "  NOT covered by this grant, and marked in place as an SPDX snippet: the embedded font, Inkan\n"
     "  Sans, a Modified Version of IBM Plex Sans (Copyright 2017 IBM Corp., SIL OFL 1.1, reproduced in\n"
-    "  full with the font data), and the Inkan mark, the seal-ring logo ((c) 2026 RexStarBSV, all\n"
-    "  rights reserved; see LICENSE-MARK in the repository above). You may pass this page on\n"
-    "  unmodified with the mark in it; a changed page must remove the mark or replace it with your\n"
-    "  own. The wider Inkan repository is multi-licence and most of it is NOT Apache-2.0; its NOTICE\n"
-    "  and LICENSING.md give the full map.\n"
+    "  full with the font data). The logo is the Inkan seal of the word \"Inkan\" (default kind),\n"
+    "  covered by this grant like the rest of the page. The wider Inkan repository is multi-licence and\n"
+    "  most of it is NOT Apache-2.0; its NOTICE and LICENSING.md give the full map.\n"
     "-->\n")
 art.write_text(_LIC + title + "\n" + style + "\n" + inner)
 print(f"wrote {art}  ({art.stat().st_size/1024:.0f} KB, artifact/body-only)")
@@ -1727,14 +1725,14 @@ def _gate(html_path: pathlib.Path) -> None:
     if res.returncode != 0:
         sys.stderr.write(res.stderr)
         # The message below PROMISES the artifacts are gone. Swallowing a failed unlink would print
-        # that promise over a tree that still holds an unverified verifier — the exact artefact this
+        # that promise over a tree that still holds an unverified verifier, the exact artefact this
         # gate exists to stop shipping, left behind with a line of reassurance on top of it. A missing
         # file is fine (it was never written, or is already cleaned); a file we could not remove is
         # not, and the operator has to be told which one and why.
         stranded = []
         for p in (html_path, html_path.parent / "inkan-verify.artifact.html"):
             try:
-                # missing_ok: absent is fine — never written, or already cleaned. Saying that in the
+                # missing_ok: absent is fine: never written, or already cleaned. Saying that in the
                 # call rather than in a swallowing handler keeps the only `except` here for the case
                 # that genuinely matters, and leaves no bare `pass` for a reader to have to judge.
                 p.unlink(missing_ok=True)
@@ -1742,9 +1740,9 @@ def _gate(html_path: pathlib.Path) -> None:
                 stranded.append(f"{p}: {exc}")
         if stranded:
             raise SystemExit(
-                "FATAL: build gate failed AND the unverified artifact(s) could NOT be removed — "
+                "FATAL: build gate failed AND the unverified artifact(s) could NOT be removed: "
                 "delete these by hand before publishing anything:\n  " + "\n  ".join(stranded))
-        raise SystemExit("FATAL: build gate failed — artifacts removed rather than shipped unverified.")
+        raise SystemExit("FATAL: build gate failed: artifacts removed rather than shipped unverified.")
 
 
 import os   # noqa: E402

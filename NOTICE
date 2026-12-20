@@ -30,9 +30,9 @@ Covered files (the verification path and its minimal imports):
 
   Built verification surface (the self-contained reference verifier page; it
   embeds the JavaScript port above and is intended for redistribution and
-  on-chain inscription). Two parts of each page are NOT covered and are marked
-  in place as SPDX snippets: the embedded font (LICENSE-FONTS) and the
-  embedded Inkan mark (LICENSE-MARK).
+  on-chain inscription). One part of each page is NOT covered and is marked
+  in place as an SPDX snippet: the embedded font (LICENSE-FONTS). The logo of
+  each page is the Inkan seal of the word "Inkan" and is covered.
     web/inkan-verify.html
     web/inkan-verify.artifact.html
 
@@ -102,14 +102,14 @@ The font is embedded as part of a larger work and is not sold on its own.
 Characters outside the subset fall back to the host's system font.
 
 --------------------------------------------------------------------------
-The Inkan mark embedded in the distributed web verifier
+The logo of the distributed web verifier
 --------------------------------------------------------------------------
 
-Each page also embeds the Inkan mark as an inline vector (the
-LicenseRef-Inkan-Mark SPDX snippet). The mark is (c) 2026 RexStarBSV, all
-rights reserved. It is not covered by the page's Apache-2.0 grant or by any
-other licence in this repository, and it never converts to MIT; see
-LICENSE-MARK for the one permission given (passing on an unmodified page).
+Each page shows as its logo the Inkan seal of the word "Inkan" (default
+kind), a PNG drawn by the reference engine. Anyone can recompute it; it is
+covered by the page's Apache-2.0 grant, and the same seal is dedicated to the
+public domain as examples/seals/inkan.png (LICENSE-VECTORS). The Inkan mark
+artwork (LICENSE-MARK) is not embedded in either page.
 
 --------------------------------------------------------------------------
 Third-party build tooling

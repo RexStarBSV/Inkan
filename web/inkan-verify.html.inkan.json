@@ -1,14 +1,14 @@
 {
   "adopter": null,
   "adopter_fingerprint": null,
-  "code": "ik111cba4184c83fd5d7b3dd52755d1b155c297b4e19706595c77b93267d4c2b5db",
-  "fingerprint": "59e30a07f86d1837f301baa43ceddbacc985d12eb9d9aa7d69bd2351253a02b0",
+  "code": "ik1cf7f13ceadda71ac58c5a096004d6f3a2b2f30eb2456cdd68272945da3982ede",
+  "fingerprint": "07dbca195a3b6ee93d30e4c04270f9f61509cf2cefda3c2f24517e555c2e9fd0",
   "fingerprint_version": 1,
   "kind": "code",
   "nft": null,
   "note": "sidecar seal; not yet inscribed on chain (nft records the 1Sat ordinal once it is)",
   "seal_version": 3,
-  "size_bytes": 409308,
+  "size_bytes": 410709,
   "target": "inkan-verify.html",
   "version": null
 }

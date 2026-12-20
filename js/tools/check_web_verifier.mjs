@@ -19,7 +19,7 @@ const engine = html.slice(start, html.indexOf('\n', stIx))
 let E
 try {
   E = new Function(engine + '\nreturn {sealRgb,sealPng,iTxtChunk,sha256,inkanSeed,resolveKind,fingerprintHex,canonicalBytes,messageHash,verify,status,SELFTEST};')()
-} catch (e) { console.error('build gate: inlined engine does not parse — ' + e.message); process.exit(1) }
+} catch (e) { console.error('build gate: inlined engine does not parse: ' + e.message); process.exit(1) }
 
 const toHex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('')
 const bytes = hx => Uint8Array.from(hx.match(/../g).map(x => parseInt(x, 16)))
@@ -60,7 +60,7 @@ for (const v of S.render) eq(toHex(E.sha256(E.sealRgb(bytes(v.d), v.k).pixels)),
 for (const v of S.fp) eq(E.fingerprintHex(new TextEncoder().encode(v.p), v.a, v.v), v.h, 'fp ' + v.a)
 
 if (total === 0 || brcTotal === 0) {
-  console.error('build gate: empty vector set — no evidence is not a pass'); process.exit(1)
+  console.error('build gate: empty vector set: no evidence is not a pass'); process.exit(1)
 }
 if (pass !== total) {
   console.error('build gate: ' + (total - pass) + ' FAILED of ' + total)
@@ -312,7 +312,7 @@ if (uiRan) {
     const saved = Buffer.from(String($('dlseal').href).split(',')[1], 'base64')
     $('file').files = [new File([saved], 'saved.png', { type: 'image/png' })]
     await $('go').onclick()
-    check(/GENUINE/.test($('verdict').textContent) && /embedded code \(untrusted\): ik1\S+ \u2014 matches/.test($('kv').textContent),
+    check(/GENUINE/.test($('verdict').textContent) && /embedded code \(untrusted\): ik1[0-9a-f]+, matches/.test($('kv').textContent),
       'a seal saved from the page reads GENUINE when presented back, with its tag')
 
     // 1e. A result is shown only for the input it was computed from. Typing while a presented file
