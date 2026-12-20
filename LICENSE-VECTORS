@@ -32,6 +32,19 @@ of the data and kind its row in README.md names)
   examples/seals/address.png
   examples/seals/identity.png
 
+and the grey and black-and-white example presentations of three of those seals
+(each drawn from the data and kind examples/seals/presentations/README.md names)
+
+  examples/seals/presentations/inkan-light-colour-v3.png
+  examples/seals/presentations/inkan-light-grey-v1.png
+  examples/seals/presentations/inkan-light-mono-v1.png
+  examples/seals/presentations/bsv-dark-colour-v3.png
+  examples/seals/presentations/bsv-dark-grey-v1.png
+  examples/seals/presentations/bsv-dark-mono-v1.png
+  examples/seals/presentations/address-light-colour-v3.png
+  examples/seals/presentations/address-light-grey-v1.png
+  examples/seals/presentations/address-light-mono-v1.png
+
 are dedicated to the public domain by RexStarBSV (the Affirmer) under CC0 1.0
 Universal, whose full legal code follows this notice. Reproduce them freely: a
 conforming implementation is one that reproduces the vectors and uses exactly
