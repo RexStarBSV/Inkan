@@ -51,6 +51,33 @@ production key, and the last row's data is the SHA-256 of `web/inkan-verify.html
 
 </details>
 
+### Grey and black-and-white seals
+
+Use the colour seal. A grey seal (`grey/v1`) or a black-and-white seal (`mono/v1`) is only for a
+surface that cannot show colour, such as an e-ink screen, a receipt printer or a laser engraving.
+Each one is drawn from the data, never converted from the colour picture, and its ground follows the
+colour seal's: light seals stay light, dark seals stay dark. They are a draft addition to the
+standard ([section 6.2](SPEC.md#62-presentations-without-colour-greyv1-and-monov1-draft-addition)),
+not yet part of BRC-145.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="examples/seals/presentations/address-light-colour-v3.png" width="120" alt="The colour seal of a payment address"><br><sub>Colour (the seal)</sub></td>
+    <td align="center" width="33%"><img src="examples/seals/presentations/address-light-grey-v1.png" width="120" alt="The grey presentation of the same address seal"><br><sub>Grey, <code>grey/v1</code></sub></td>
+    <td align="center" width="33%"><img src="examples/seals/presentations/address-light-mono-v1.png" width="120" alt="The black-and-white presentation of the same address seal"><br><sub>Black and white, <code>mono/v1</code></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="examples/seals/presentations/text-inkan-dark-colour-v3.png" width="120" alt="The colour seal of the word Inkan under the kind generic"><br><sub>Colour (the seal)</sub></td>
+    <td align="center" width="33%"><img src="examples/seals/presentations/text-inkan-dark-grey-v1.png" width="120" alt="The grey presentation of the same seal, dark ground"><br><sub>Grey, <code>grey/v1</code></sub></td>
+    <td align="center" width="33%"><img src="examples/seals/presentations/text-inkan-dark-mono-v1.png" width="120" alt="The black-and-white presentation of the same seal, dark ground"><br><sub>Black and white, <code>mono/v1</code></sub></td>
+  </tr>
+</table>
+
+The top row is the payment address from the table above, on a light ground. The bottom row is the
+word `Inkan` under the named kind `generic`, chosen because its seal has a dark ground; it is a
+different seal from the logo, which uses the default empty kind. The data, codes and commands for
+both are in [examples/seals/presentations](examples/seals/presentations/README.md).
+
 ## Check an Inkan in your browser
 
 The verifier is a single file, `inkan-verify.html`. It runs entirely in your browser, works offline,
