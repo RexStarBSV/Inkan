@@ -64,6 +64,13 @@ def revision_problems() -> list[str]:
     return out
 
 
+def spec_revision() -> str:
+    """The revision SPEC.md names in its first paragraph, or "" when it names none (revision_problems
+    reports that case)."""
+    m = re.search(r"revision (\d+\.\d+\.\d+)", (ROOT / "SPEC.md").read_bytes()[:600].decode("utf-8", "replace"))
+    return m.group(1) if m else ""
+
+
 def main() -> int:
     ids = spec_errata()
     if not ids:
@@ -79,6 +86,10 @@ def main() -> int:
         missing = [e for e in ids if f"<b>{e}</b>" not in html]
         if missing:
             fail.append(f"{rel} omits errata {missing} that SPEC.md publishes")
+        rev = spec_revision()
+        if rev and f"revision {rev} \u00b7" not in html:
+            fail.append(f"{rel} does not name revision {rev}, the revision SPEC.md names: it was built "
+                        f"from an older text")
     fail += revision_problems()
     if fail:
         print("STANDARD FORMS DISAGREE:", file=sys.stderr)

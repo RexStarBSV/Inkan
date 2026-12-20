@@ -373,6 +373,12 @@ same anchor — <strong>audio</strong> (an identity chime: cells→pitch, palett
 loop on what a seal <em>is</em>), and <strong>haptic</strong> (a vibration pattern for wearables and
 accessibility). On-chain permanence, zero-knowledge verification, and a governance registry are
 reserved likewise.</p>
+<p>Two presentations for surfaces that cannot show colour are already drafted: a grey seal
+(<code>grey/v1</code>) and a black-and-white seal (<code>mono/v1</code>), each drawn from the anchor and
+never converted from the colour image, with its ground following the colour seal's (SPEC.md section 6.2,
+a draft addition since revision 1.0.3, not yet part of BRC-145). The colour seal stays the seal; these
+are for e-ink screens, receipt printers and engraving, and no picture of them appears here because the
+reference engine does not draw them yet.</p>
 
 <h2><span class="n">§7</span> &nbsp;Verification &amp; reproduction</h2>
 <p>Anyone can confirm an Inkan without trusting its source: recompute the canonical seal from the
