@@ -1,6 +1,6 @@
 # The Inkan Standard — normative specification
 
-**Version 1.0 · frozen 2026-07-28 · revision 1.0.2 (2026-10-16).** This is the frozen normative text
+**Version 1.0 · frozen 2026-07-28 · revision 1.0.3 (2026-12-19).** This is the frozen normative text
 of the Inkan standard: the anchor (§1), the code scheme (§2), the Seal v3 renderer (§3, §5), kinds
 (§4), and the fingerprint and canary formats (§7–§8) are locked. §0 states what "frozen" means:
 which results can never change, what a revision of this text may do, and how a new version is added
@@ -377,6 +377,155 @@ platform image decoder to display the image, never to judge it.
 
 `test-vectors/png-profile-vectors.json` pins 35 presented files and the verdict each must get.
 
+### 6.2 Presentations without colour: `grey/v1` and `mono/v1` (draft addition)
+
+A **presentation** is a fixed way of drawing the Seal v3 fields. The colour seal (§3, §5) is the default presentation and has no name. This section adds two named presentations, `grey/v1` and `mono/v1`. Each is defined for `SEAL_VERSION` 3; a later `SEAL_VERSION` states whether and how they apply to it. A presentation name, like a version, is never reused or redefined: a different non-colour design gets a new name.
+
+**Roles.** Every pixel of a Seal v3 seal has one of five **roles**, the positions in a palette class (§3.4): ground (0), accent1 (1), accent2 (2), accent3 (3) and core (4). The role of a pixel is found exactly as its colour is, from the region map of the kind's `(cells, k)` and the fields drawn under §3.1:
+
+- region id `< cells`: the role is the cell's 2-bit value `cell[id]` (0, 1, 2 or 3);
+- `100 ≤ id < 200`: core (4) if bit `id − 100` of the core pattern is set, else ground (0);
+- `200 ≤ id < 255`: accent1 (1) if bit `id − 200` of the frame motif is set, else ground (0);
+- `id = 255`: ground (0).
+
+Drawing each pixel in the colour of its role in palette class `palette_index` gives the colour seal exactly. The two presentations replace that one step and keep every other step. The palette index is still drawn from the stream, so the core pattern that follows it is unchanged. The two presentations do not use the palette colours; they use the palette index only to decide the polarity below.
+
+**Polarity.** A palette class is **dark-ground** if the luma of its ground colour, `299 R + 587 G + 114 B` computed on the 8-bit sRGB values of palette role 0 (ground), is less than 128000 (that is, a luma below 128 on the 0 to 255 scale, with the weights in units of 1/1000); otherwise it is **light-ground**. The comparison is exact integer arithmetic. The 16 dark-ground classes of the Seal v3 table are 1, 2, 4, 6, 9, 10, 12, 15, 16, 19, 20, 22, 23, 25, 27 and 30; the 16 light-ground classes are 0, 3, 5, 7, 8, 11, 13, 14, 17, 18, 21, 24, 26, 28, 29 and 31. The grounds are far from the threshold (the lightest dark ground has luma 7.9 and the darkest light ground 243.5), so the rule has no borderline class. A seal in a light-ground class is drawn with the levels and textures below. A seal in a dark-ground class is drawn as the same image with every value `v` of its grey string replaced by `255 - v`: for `grey/v1` each level becomes 255 minus its level, and for `mono/v1` marked pixels become 255 and unmarked pixels 0, so the textures are drawn in the light tone on a dark ground. This follows the colour seal, which has a dark ground in the same classes. The inversion is part of the presentation; it is not a theme and a client MUST NOT apply it, or undo it, for any other reason.
+
+**`grey/v1`.** On a light-ground class each pixel takes the grey level of its role, where 0 is black and 255 is white; on a dark-ground class the level is 255 minus that value:
+
+| Role | ground | accent1 | accent2 | accent3 | core |
+|---|---|---|---|---|---|
+| Grey level | 255 | 170 | 85 | 0 | 0 |
+
+The levels of the table are fixed and do not depend on which light-ground class it is. In every one of the 32 palette classes the five roles step away from the ground colour in this order, so the fixed levels keep the order of the colour seal's lightness steps and give the four cell values equal steps of 85. The levels are exact on a display with 4 grey levels and on one with 16 (levels 0, 5, 10 and 15). A surface draws level 255 as its lightest tone and level 0 as its darkest, and MUST NOT invert the levels except by the polarity rule above. A surface that cannot show four distinct shades draws `mono/v1` instead.
+
+**`mono/v1`.** Each pixel is either **marked** (ink, burn, etch, a black dot on a light-ground seal) or **unmarked**. On a dark-ground class the two swap tones: marked pixels are the light tone and unmarked pixels the dark tone. Pixel `(x, y)`, with the coordinates of the canvas (column `x`, row `y`, both from 0 at the top-left corner, as in the RGB digest above), is marked according to its role:
+
+| Role | Texture | Marked when | Marked share |
+|---|---|---|---|
+| ground | empty | never | 0 |
+| accent1 | hatching | `(x + y) mod 4 = 0` | 4 of 16 |
+| accent2 | dense dots | `x mod 4 ≠ 3` and `y mod 4 ≠ 3` | 9 of 16 |
+| accent3 | solid | always | 16 of 16 |
+| core | solid | always | 16 of 16 |
+
+The textures are tied to canvas coordinates, not to the cell, so every implementation marks the same pixels. Hatching is a set of one-pixel diagonal lines rising to the right, four pixels apart; dense dots are 3 × 3 squares on a four-pixel pitch. The two differ both in pattern and in marked share, so they remain distinct when a surface blurs them slightly.
+
+**Pixel grid and size.** Both presentations are 224 × 224 pixels, the canonical canvas. A larger copy is an integer upscale by nearest-neighbour sampling. For `mono/v1` each canvas pixel becomes an *s* × *s* block of device dots for an integer *s* ≥ 1. A `mono/v1` copy MUST NOT be drawn at fewer than one device dot per canvas pixel in either direction, and MUST NOT be resampled, smoothed, dithered or scaled by a non-integer factor, because each of these merges the textures. Where marks spread (a rubber stamp, thermal paper, a fax), *s* SHOULD be at least 2. At *s* = 1 the seal is 28.0 mm wide on a 203 dpi printer, 19.0 mm at 300 dpi and 9.5 mm at 600 dpi. Where the marking process can make the mark either darker or lighter than the material, the mark of a light-ground seal SHOULD be the darker one.
+
+**Pixel string and digest.** The **grey string** of a presentation is, for `i = 0 … 50175` in the pixel order of the RGB digest, one byte per pixel: the grey level of pixel `i` for `grey/v1`; for `mono/v1`, 0 for a marked pixel and 255 for an unmarked one; and for a dark-ground class every one of these values replaced by 255 minus itself. That is 50,176 bytes. The presentation's digest, `l8_sha256`, is the SHA-256 of the grey string, and it is the value the vectors of this section pin.
+
+**PNG.** The canonical `grey/v1` PNG is greyscale (colour type 0) at bit depth 8; the canonical `mono/v1` PNG is greyscale at bit depth 1 whose samples are the grey string (sample 0 where the string is 0, sample 1 where it is 255), so on a light ground sample 0 is a marked pixel and on a dark ground sample 1 is. Each has chunks exactly `IHDR`, `IDAT`, `IEND` and no ancillary chunk. As for the colour seal, compressed bytes are not part of this standard. A tagged export writes, after the `inkan-code` and `inkan-kind` chunks, an `iTXt` chunk with keyword `inkan-presentation` and text `grey/v1` or `mono/v1`. A colour writer never emits that keyword. Like the other tags it is an untrusted hint, and the reserved keyword `inkan-seal` keeps its meaning.
+
+**Verification.** To verify a presented image claimed to be presentation *P* of `(data, kind)`, where *P* is `grey/v1` or `mono/v1`, a verifier takes *P* as an explicit input and never infers it from a tag. It recomputes the anchor and the grey string of *P*; decodes the presented file under the verifiable-PNG profile (§6.1), with the two changes below; converts every decoded pixel to a grey value; integer-downscales with the block check above (every pixel of each block identical) and rejects any other size; and compares with the grey string. The result is GENUINE iff they are equal. The profile changes for these presentations only:
+
+1. Rule 4 also accepts colour type 0 (greyscale) at bit depth 8 and, for `mono/v1` only, at bit depth 1. Colour types 2 and 3 at bit depth 8 stay accepted.
+2. In rule 6, `channels` is 1 for colour type 0, and at bit depth 1 each scanline after its filter byte holds `ceil(width / 8)` bytes, unfiltered as PNG defines, with the filter arithmetic using a pixel width of one byte, as PNG does for bit depths below 8.
+
+The grey value of a pixel is its sample for colour type 0 at bit depth 8; 0 for sample 0 and 255 for sample 1 at bit depth 1; and for colour types 2 and 3 the common value of R, G and B, where a pixel whose three channels are not equal makes the file fail. A verifier asked about the colour seal keeps the profile above unchanged, so it rejects a greyscale file. A printed, etched or stamped copy cannot be checked this way. A person compares it by eye with a fresh copy of the same presentation, and the result is "looks the same", never GENUINE.
+
+**Comparison and labels.** Two seals are compared only within one presentation: colour with colour, `grey/v1` with `grey/v1`, `mono/v1` with `mono/v1`, under the same `SEAL_VERSION` and kind (the polarity needs no separate comparison, because it follows from the anchor). A colour seal and a grey or one-bit seal of the same anchor do not look alike and are compared by their `ik1` codes instead. A client that can draw more than one presentation labels which one it draws.
+
+**Colour is the seal.** The colour seal is the seal. A client SHOULD show the colour seal wherever the surface can display colour. The `grey/v1` and `mono/v1` presentations exist for surfaces that cannot: `grey/v1` where the surface shows shades but not colour, `mono/v1` where it shows only two tones. A client MUST NOT offer grey or mono as a style or theme choice on a surface that can show colour, because they carry fewer bits (§6.2, Strength) and compare only with their own kind. A client MAY show the `grey/v1` or `mono/v1` presentation beside the colour seal, labelled, so a person can compare it with a grey or one-bit copy; it MUST redraw that presentation from the anchor or from the cell roles, never by converting the colour image.
+
+**Never converted from a colour image.** A `grey/v1` or `mono/v1` image MUST be drawn from the anchor by the procedure below. It MUST NOT be made by converting a colour seal image or any picture of one: no desaturation, greyscale filter, luminance conversion, threshold, dither, posterize, screen conversion or printer-driver conversion, and no inversion of a converted image. The reason is that a conversion does not reproduce the roles. Two roles with different colours can land on the same grey or the same side of a threshold, so cells merge (on a 4-level display the palette's own luminance merges two cell roles in every one of the 32 classes); the result depends on the conversion formula, the display gamma and the driver, so two clients give two pictures; and the converted image has no defined pixel string, so it cannot be verified against the digest below. The roles are known exactly from the anchor, so the presentation is drawn from them, and from nothing else.
+
+**How to draw `grey/v1` and `mono/v1`.** Start from `(data, kind)` and follow the steps in order. Steps 1 to 6 are those of the colour seal.
+
+1. Compute the anchor and its digest from `data` and `kind`, as for the colour seal (§1 and §2).
+2. Draw the fields from the digest stream under §3.1: the information words, then the palette index (0 to 31), then the core pattern, in that order, so the core pattern is the one the colour seal uses.
+3. Resolve `kind` to `(cells, k, motif)` as §4 does, and build the `cells` 2-bit cell values from the information words (the Golay codeword layout of the colour seal).
+4. Take the region map of the kind's `(cells, k)` over the 224 × 224 canvas.
+5. For each pixel in raster order (`i = y * 224 + x`), read its region id and assign its role: a cell id gives that cell's value (0 to 3); ids 100 to 199 give core (4) if the core bit is set, else ground (0); ids 200 to 254 give accent1 (1) if the motif bit is set, else ground (0); id 255 gives ground (0).
+6. Look up the palette class by the palette index and read its ground colour. Decide the polarity: dark if `299 R + 587 G + 114 B < 128000`, else light (the dark classes are listed above). This is the only use of the palette colours.
+7. For `grey/v1`, give each pixel the level of its role (255, 170, 85, 0, 0 for roles 0 to 4). For `mono/v1`, give each pixel 0 if its role's texture marks it at `(x, y)` and 255 if not.
+8. If the class is dark-ground, replace every value `v` by `255 - v`, in either presentation.
+9. The 50,176 values are the grey string. Its SHA-256 is `l8_sha256`.
+10. For a larger image, repeat each pixel as an *s* × *s* block with an integer *s*. For a file, write the canonical PNG (below).
+
+A check on the role map, with no other implementation needed: drawing each pixel in the colour of its role in the palette class gives the colour seal, whose `rgb_sha256` is pinned by the Seal v3 vectors.
+
+**Worked example.** Light ground: the address of TV2 (`1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2`, kind `address`) draws palette class 3, whose ground colour is (254, 241, 250), luma 245.913, so it is a light-ground seal and nothing is inverted. Dark ground: the text `Inkan` with kind `generic` draws palette class 4, whose ground colour is (10, 7, 1), luma 7.213, a dark-ground seal, and every value is inverted at step 8. Six sample pixels of each, at canvas coordinates (x, y), with the grey level and mono value after polarity:
+
+| Seal | Pixel (x, y) | Role | Texture marks it? | `grey/v1` | `mono/v1` |
+|---|---|---|---|---|---|
+| TV2 address | (0, 0) | ground | no | 255 | 255 |
+| TV2 address | (98, 6) | accent1 | yes, (98 + 6) mod 4 = 0 | 170 | 0 |
+| TV2 address | (99, 6) | accent1 | no, (99 + 6) mod 4 = 1 | 170 | 255 |
+| TV2 address | (128, 28) | accent2 | yes, 128 mod 4 = 0, 28 mod 4 = 0 | 85 | 0 |
+| TV2 address | (139, 42) | accent3 | yes, solid | 0 | 0 |
+| TV2 address | (104, 76) | core | yes, solid | 0 | 0 |
+| `Inkan` generic | (0, 0) | ground | no | 0 (255 - 255) | 0 (255 - 255) |
+| `Inkan` generic | (98, 6) | accent1 | yes | 85 (255 - 170) | 255 (255 - 0) |
+| `Inkan` generic | (99, 6) | accent1 | no | 85 | 0 (255 - 255) |
+| `Inkan` generic | (128, 28) | accent2 | yes | 170 (255 - 85) | 255 |
+| `Inkan` generic | (112, 25) | accent3 | yes, solid | 255 (255 - 0) | 255 |
+| `Inkan` generic | (104, 76) | core | yes, solid | 255 | 255 |
+
+In the dark seal the texture pixels are the light tone on a dark ground: pixel (98, 6) is accent1 hatching and is marked, so in `mono/v1` it is 255 on a ground of 0. The accent1 pixel (99, 6) is not on the hatching line, so it is the ground tone, 0.
+
+**Reference snippet (informative).** This Python reproduces the grey string and the one-bit string from a role map, as the generator of this section does. `roles` is the list of 50,176 roles from step 5 and `ground_rgb` the ground colour of the palette class of step 6.
+
+```python
+LEVEL = (255, 170, 85, 0, 0)               # grey level of roles 0..4 on a light ground
+
+
+def marked(role, x, y):                    # mono/v1 texture of a role at canvas pixel (x, y)
+    if role == 1:
+        return (x + y) % 4 == 0            # hatching
+    if role == 2:
+        return x % 4 != 3 and y % 4 != 3   # dense dots
+    return role >= 3                       # roles 3 and 4 solid, role 0 empty
+
+
+def strings(roles, ground_rgb, width=224):
+    """roles: one value 0..4 per pixel in raster order; ground_rgb: ground colour of the palette class."""
+    r, g, b = ground_rgb
+    dark = 299 * r + 587 * g + 114 * b < 128000
+    grey, mono = bytearray(), bytearray()
+    for i, role in enumerate(roles):
+        x, y = i % width, i // width
+        gv = LEVEL[role]
+        mv = 0 if marked(role, x, y) else 255
+        grey.append(255 - gv if dark else gv)
+        mono.append(255 - mv if dark else mv)
+    return bytes(grey), bytes(mono)
+```
+
+**Strength.** These figures count visible seals as §9 does: one bit per cell bit, plus the core pattern (6 patterns, 2.58 bits), plus, for colour only, the palette class (32 classes, 5 bits; the weighted draw has 4.91 bits of entropy). Both presentations drop the palette class except its polarity, which is one bit: 16 classes are light-ground and 16 dark-ground, and the weighted draw puts 77 of 173 parts of weight on light and 96 on dark, so the polarity carries 0.99 bits of entropy, counted here as 1. They keep every cell value, since the four grey levels and the four textures are all different, and they keep the core pattern, the frame and the symmetry. The other 4 bits of the class are dropped. Nothing else is lost.
+
+| Tier | Cells | Colour: second preimage / collision | `grey/v1` and `mono/v1`: second preimage / collision |
+|---|---|---|---|
+| t1 | 72 | about 2^79.5 / 2^40 | about 2^75.5 / 2^38 |
+| t2 | 48 | about 2^55.5 / 2^28 | about 2^51.5 / 2^26 |
+| t3 | 24 | about 2^31.5 / 2^16 | about 2^27.5 / 2^14 |
+
+Second preimage means making a subject whose seal equals a given one; collision means making two subjects with one seal, at the birthday bound. Both are counted in renders, in 2026 classical compute, and erode as the colour figures do. Two seals whose info words differ still differ in at least 8 cells (the Golay floor), in either presentation. Two anchors whose fields differ only in palette class, within the light-ground classes or within the dark-ground classes, give the same grey and one-bit image (TV9, G6). The `mono/v1` figures hold only for a copy that keeps the textures apart; a copy drawn below one device dot per canvas pixel, or smoothed, can merge hatching and dense dots, and this section makes no claim for it.
+
+**Requirements, restated.** Each of these is already stated above; they are listed together for implementers.
+
+- A `grey/v1` or `mono/v1` image MUST be drawn from the anchor and MUST NOT be converted from a colour image (§6.2).
+- A client MUST NOT offer grey or mono as a style or theme choice on a surface that can show colour (§6.2).
+- A `grey/v1` or `mono/v1` image MUST be verified against the grey string of the presentation the verifier was asked about, never against the colour seal and never with the presentation read from a tag (§6.2).
+- A `mono/v1` copy MUST NOT be drawn below one device dot per canvas pixel, resampled or dithered (§6.2).
+
+**Status and effect on the rest of this standard.** This section is a draft addition (revision 1.0.3, `SPEC-REVISIONS.md`) and is additive (§0, P4). No anchor, code, kind, tier, table, colour pixel, digest or existing vector changes; `test-vectors/seal-v3-tables.json` and its SHA-256 are untouched; `SEAL_VERSION` stays 3. A seal with no presentation named is the colour seal. The colour seal is the seal; these two presentations are a secondary option for surfaces that cannot show colour. A presentation name is fixed forever, like a version (§10).
+
+**Test vectors (TV9).** `test-vectors/grey-mono-vectors.json` pins five seals (G1 to G5) and one constructed case (G6), each with its code, palette class, polarity, the colour `rgb_sha256` (unchanged) and the `l8_sha256` of each presentation, and the pixel count of each role. A conforming implementation of this section reproduces every `l8_sha256`. This file is a draft: the reference package `inkan_standard` does not implement the presentations yet and its self-test does not read the file. The values were produced by a separate generator that takes the field draw, the cells and the region maps from the reference implementation and assigns each pixel its role. Drawing the same roles in the colours of each vector's palette class reproduces its pinned `rgb_sha256`, which checks the role map against the colour seal, and the dark-ground vectors check the polarity rule. The canonical PNGs decode back to the grey strings at scales 1 and 2. No other implementation of these presentations exists yet.
+
+The `mono/v1` textures over `x, y = 0 … 3` (rows top to bottom, 1 = marked) on a light ground; a dark ground swaps the two tones:
+
+```
+ground  (empty)       0000 0000 0000 0000
+accent1 (hatching)    1000 0001 0010 0100
+accent2 (dense dots)  1110 1110 1110 0000
+accent3, core (solid) 1111 1111 1111 1111
+```
+
+**Security notes.** A grey or one-bit seal carries about 4 bits less than the colour seal of the same anchor, so a second preimage at t1 costs about 2^75.5 renders instead of 2^79.5; value-at-risk kinds stay at t1 for that reason. A grey or one-bit seal made by converting a colour image, instead of by the procedure above, is unverifiable and can merge roles. Comparing a colour seal with a grey or one-bit seal by eye is meaningless, because they do not look alike, and a client that put them side by side as if they should match would teach users to accept a mismatch. A one-bit copy printed too small or smoothed can merge two textures, so a cell no longer shows all four of its values; the minimum size rule exists to prevent that. As with the colour seal, the anchor is the trust root and no presentation is a verdict.
+
+
 ## 7. Tamper fingerprint
 
 Per-adopter tamper mark over a payload:
@@ -560,6 +709,7 @@ verdict from any comparison shorter than the full 32-byte digest (E8; short code
   `SEAL_VERSION` added beside v3, never a replacement: v3 is never redefined, every v3 seal keeps its
   pixels, and every conforming verifier keeps v3. Two surfaces comparing seals MUST use the same
   `SEAL_VERSION`, and a product that can show more than one labels which one it shows.
+- **Presentation** (`grey/v1`, `mono/v1`; draft, §6.2): each name is fixed forever, defined over the `SEAL_VERSION` 3 fields. A different non-colour design is a new name beside these, never an edit. Where no presentation is named, the seal is the colour seal, the default; a presentation is a secondary option for surfaces without colour. Adding one changes no colour seal, anchor or code. `test-vectors/grey-mono-vectors.json` (TV9) is not part of the parity set below until the reference implements the presentations.
 - **Parity**: an implementation conforms iff it reproduces `seal-v3-vectors.json` (sampled fields +
   RGB SHA-256, and constructed minimum-distance pairs), `seal-v3-coverage-vectors.json` (every
   table entry, and the second stream block) and `vectors.json` (fingerprint, canary, glyph,

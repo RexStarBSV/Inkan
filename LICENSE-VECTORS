@@ -11,6 +11,7 @@ The conformance vector files and the Seal v3 tables file
   test-vectors/canary-vectors.json
   test-vectors/png-profile-vectors.json
   test-vectors/seal-v3-tables.json
+  test-vectors/grey-mono-vectors.json
 
 and the copies of them packaged with the verification path (for example
 inkan_standard/vectors/*.json inside the Python distribution), and the

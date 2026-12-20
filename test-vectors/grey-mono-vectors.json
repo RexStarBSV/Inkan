@@ -1,0 +1,188 @@
+{
+ "canvas": 224,
+ "constructed": [
+  {
+   "cells": 48,
+   "core_pattern": 3,
+   "dark_grey_v1_l8_sha256": "5c150e6a81b51384595c0e559a59f23002ba98ba79c65e1d3e8c7f872eca8c92",
+   "dark_ground_classes": [
+    1,
+    2,
+    4,
+    6,
+    9,
+    10,
+    12,
+    15,
+    16,
+    19,
+    20,
+    22,
+    23,
+    25,
+    27,
+    30
+   ],
+   "dark_mono_v1_l8_sha256": "79a7c53bd5dd503e46e06889e8f5ed047cc66667863924e93f13b1276508e8cd",
+   "id": "G6",
+   "info_words": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "k": 2,
+   "kind": "",
+   "label": "constructed",
+   "light_grey_v1_l8_sha256": "d524c3781b2c6660be7e6f4823467f576582b3da25bfa74b4175306af12e38dd",
+   "light_ground_classes": [
+    0,
+    3,
+    5,
+    7,
+    8,
+    11,
+    13,
+    14,
+    17,
+    18,
+    21,
+    24,
+    26,
+    28,
+    29,
+    31
+   ],
+   "light_mono_v1_l8_sha256": "a8fa70071fa08978b3994dfa5f72f67c9e1fa268f7ea1f674455e6c2e50d9abe",
+   "motif": 63,
+   "note": "drawn with each of the 32 palette classes: 32 colour images, one grey image and one mono image for the 16 light-ground classes, and their inversions for the 16 dark-ground classes"
+  }
+ ],
+ "name": "grey-mono-vectors",
+ "rules": {
+  "dark_ground": "every value v becomes 255 - v",
+  "dark_ground_threshold": "299*R+587*G+114*B < 128000 on palette role 0 (ground)",
+  "grey_levels_light_ground": {
+   "accent1": 170,
+   "accent2": 85,
+   "accent3": 0,
+   "core": 0,
+   "ground": 255
+  },
+  "mono_marked_zero_means": "0 = marked, 255 = unmarked on a light ground"
+ },
+ "spec": "SPEC.md section 6.2 (TV9)",
+ "status": "draft: not yet checked by the inkan_standard self-test; the reference package does not implement grey/v1 or mono/v1",
+ "vectors": [
+  {
+   "cells": 48,
+   "code": "ik1ae63a28a7b3fbae640f24ab4003d285a453e5493b89741326a7fbcc36a2a6a44",
+   "data": "Hello",
+   "grey_v1_l8_sha256": "5a2b187008552694568f0d183f9b7afbe56383ecc34d28e458aee4024c530d43",
+   "id": "G1",
+   "k": 2,
+   "kind": "",
+   "label": "TV1 of BRC-145",
+   "mono_v1_l8_sha256": "2ccca63f35e42747aa83e4a67a51456e256dcfaa59f7cba6242633526633390d",
+   "motif": 63,
+   "palette_class": 28,
+   "polarity": "light",
+   "rgb_sha256": "84d8d92167a91a139b00e804519d8e5ea3d0ad720394fc3aa5559ce3733a8a6b",
+   "role_pixel_counts": [
+    23950,
+    11716,
+    8058,
+    4324,
+    2128
+   ]
+  },
+  {
+   "cells": 72,
+   "code": "ik112cf1aaca7ef50793d990e94c9ae889af6f9e8fdfc28b2f9a72d4028bde05dcd",
+   "data": "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+   "grey_v1_l8_sha256": "4de7261f151d327c32c4449dd5830bfd2174d95e1b028ac51ff226405bbdf2eb",
+   "id": "G2",
+   "k": 1,
+   "kind": "address",
+   "label": "TV2 of BRC-145 (address, t1)",
+   "mono_v1_l8_sha256": "d280015bdccff7522c1e2c320bc0c5c6a19bb7bf692f1d0ec2a6e8cf9de33d0f",
+   "motif": 51,
+   "palette_class": 3,
+   "polarity": "light",
+   "rgb_sha256": "e41a237845f172634c2a59846557aa45cfcff8c7d142cd5b2ac36d54b7e48596",
+   "role_pixel_counts": [
+    29026,
+    9493,
+    4088,
+    5493,
+    2076
+   ]
+  },
+  {
+   "cells": 48,
+   "code": "ik182f2d9f9c8128121b46310f40a5894fc900677b50cff1e9569c09cc1b996da37",
+   "data": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+   "grey_v1_l8_sha256": "9728f7862e060f7f44d419dade98d8b682192d95c8610675f076df0503808fe0",
+   "id": "G3",
+   "k": 4,
+   "kind": "identity",
+   "label": "identity key 1 (identity, t2)",
+   "mono_v1_l8_sha256": "7b0f2bc52565045de1334fbd8b9af4ac6126fd81dd155285d44adf257a058eb0",
+   "motif": 56,
+   "palette_class": 5,
+   "polarity": "light",
+   "rgb_sha256": "6f2fb691b15a4ff5fc650f2bb28a4370874788899b26159f1c8d32b93f53e24e",
+   "role_pixel_counts": [
+    32104,
+    8612,
+    2784,
+    4548,
+    2128
+   ]
+  },
+  {
+   "cells": 24,
+   "code": "ik154a13be861d66a0fa1713cf54cdd16bd1a1985bb3c5dc4a22a182a400281650c",
+   "data": "Hello",
+   "grey_v1_l8_sha256": "2cf469cb20fcb05e2a345fe18946e4b5085cf14992aab5e859f0a0386df54863",
+   "id": "G4",
+   "k": 5,
+   "kind": "acme:invoice@t3",
+   "label": "open kind at t3",
+   "mono_v1_l8_sha256": "a663444a774e11084eca21c73b4440094eb9fac17c5dd6b12ad883479ef8b7c3",
+   "motif": 21,
+   "palette_class": 10,
+   "polarity": "dark",
+   "rgb_sha256": "7cd47ecb7bba5ff176c3ea984477a43e5c975dd7866211dc4d790f317aa07ab4",
+   "role_pixel_counts": [
+    30339,
+    9125,
+    4073,
+    4563,
+    2076
+   ]
+  },
+  {
+   "cells": 48,
+   "code": "ik175114b47cd671563a35016dfacc0faaa95755e85d6c68973d2948b853585829f",
+   "data": "Inkan",
+   "grey_v1_l8_sha256": "5073d9e8fa2623419be364afbf52000bde222188920101994677c7e9a659b5c7",
+   "id": "G5",
+   "k": 2,
+   "kind": "generic",
+   "label": "dark-ground class (generic, t2)",
+   "mono_v1_l8_sha256": "cbc548b14f775e03e32c558594b9dbc8c186d18f8e7345ef4e1c4742bfc454f3",
+   "motif": 7,
+   "palette_class": 4,
+   "polarity": "dark",
+   "rgb_sha256": "a020c37706507009825ed34015c3a428ecfbafc0f6c48520efa24c83538b7bdf",
+   "role_pixel_counts": [
+    29446,
+    8156,
+    6878,
+    3620,
+    2076
+   ]
+  }
+ ]
+}
