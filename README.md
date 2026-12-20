@@ -62,19 +62,19 @@ not yet part of BRC-145.
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="examples/seals/presentations/inkan-light-colour-v3.png" width="120" alt="The colour seal of the word Inkan"><br><sub>Colour (the seal)</sub></td>
-    <td align="center" width="33%"><img src="examples/seals/presentations/inkan-light-grey-v1.png" width="120" alt="The grey presentation of the seal of the word Inkan"><br><sub>Grey, <code>grey/v1</code></sub></td>
-    <td align="center" width="33%"><img src="examples/seals/presentations/inkan-light-mono-v1.png" width="120" alt="The black-and-white presentation of the seal of the word Inkan"><br><sub>Black and white, <code>mono/v1</code></sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/inkan-light-colour-v3.png" width="120" alt="The colour seal of the word Inkan"><br><sub>Colour (the seal)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/inkan-light-grey-v1.png" width="120" alt="The grey presentation of the seal of the word Inkan"><br><sub>Grey (<code>grey/v1</code>)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/inkan-light-mono-v1.png" width="120" alt="The black-and-white presentation of the seal of the word Inkan"><br><sub>Mono (<code>mono/v1</code>)</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="examples/seals/presentations/bsv-dark-colour-v3.png" width="120" alt="The colour seal of the word BSV"><br><sub>Colour (the seal)</sub></td>
-    <td align="center" width="33%"><img src="examples/seals/presentations/bsv-dark-grey-v1.png" width="120" alt="The grey presentation of the seal of the word BSV"><br><sub>Grey, <code>grey/v1</code></sub></td>
-    <td align="center" width="33%"><img src="examples/seals/presentations/bsv-dark-mono-v1.png" width="120" alt="The black-and-white presentation of the seal of the word BSV"><br><sub>Black and white, <code>mono/v1</code></sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/bsv-dark-colour-v3.png" width="120" alt="The colour seal of the word BSV"><br><sub>Colour (the seal)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/bsv-dark-grey-v1.png" width="120" alt="The grey presentation of the seal of the word BSV"><br><sub>Grey (<code>grey/v1</code>)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/bsv-dark-mono-v1.png" width="120" alt="The black-and-white presentation of the seal of the word BSV"><br><sub>Mono (<code>mono/v1</code>)</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="examples/seals/presentations/address-light-colour-v3.png" width="120" alt="The colour seal of a payment address"><br><sub>Colour (the seal)</sub></td>
-    <td align="center" width="33%"><img src="examples/seals/presentations/address-light-grey-v1.png" width="120" alt="The grey presentation of the seal of a payment address"><br><sub>Grey, <code>grey/v1</code></sub></td>
-    <td align="center" width="33%"><img src="examples/seals/presentations/address-light-mono-v1.png" width="120" alt="The black-and-white presentation of the seal of a payment address"><br><sub>Black and white, <code>mono/v1</code></sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/address-light-colour-v3.png" width="120" alt="The colour seal of a payment address"><br><sub>Colour (the seal)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/address-light-grey-v1.png" width="120" alt="The grey presentation of the seal of a payment address"><br><sub>Grey (<code>grey/v1</code>)</sub></td>
+    <td align="center" valign="top" width="33%"><img src="examples/seals/presentations/address-light-mono-v1.png" width="120" alt="The black-and-white presentation of the seal of a payment address"><br><sub>Mono (<code>mono/v1</code>)</sub></td>
   </tr>
 </table>
 
