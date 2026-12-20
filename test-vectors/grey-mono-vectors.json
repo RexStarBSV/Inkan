@@ -183,6 +183,50 @@
     3620,
     2076
    ]
+  },
+  {
+   "cells": 48,
+   "code": "ik12f16016e5dd60785570b64c1438c213b1467d0f9a085727fe78391484ad586e2",
+   "data": "Inkan",
+   "grey_v1_l8_sha256": "e8956ef7a0ec7254b619e19147605c6045c7b61cd53af94166f1f71eff4352c6",
+   "id": "G7",
+   "k": 2,
+   "kind": "",
+   "label": "the Inkan logo (default kind, light ground)",
+   "mono_v1_l8_sha256": "6afd153db635974d1e81c7add2c924450fe40e8c36ea61b9f13da7b44bc0486b",
+   "motif": 63,
+   "palette_class": 29,
+   "polarity": "light",
+   "rgb_sha256": "48ef717cdedc536bff1205c175f7564b4c95647d9f565890a1f9eeb6a57d4b0c",
+   "role_pixel_counts": [
+    25878,
+    13112,
+    4634,
+    4476,
+    2076
+   ]
+  },
+  {
+   "cells": 48,
+   "code": "ik1338e1374d010cc788890f95fc8802f2352b43510a33981f9938c2f8d126cf7f6",
+   "data": "BSV",
+   "grey_v1_l8_sha256": "4777374483acf89783f9369217cab545f4aaf00a9f8a9683a6841686cc6c3d31",
+   "id": "G8",
+   "k": 2,
+   "kind": "",
+   "label": "dark-ground class (default kind): the BSV seal of the README",
+   "mono_v1_l8_sha256": "1c836362b3190541f9f958e1d266242a45aac9dc268713a01fc6bcfd97e8a3f7",
+   "motif": 63,
+   "palette_class": 4,
+   "polarity": "dark",
+   "rgb_sha256": "5ed3dd96c0db843406eaa74ddf60a677a9c74dc400185134dd244e917b8956f1",
+   "role_pixel_counts": [
+    25366,
+    13998,
+    3712,
+    5024,
+    2076
+   ]
   }
  ]
 }

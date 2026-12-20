@@ -1,6 +1,6 @@
 # The Inkan Standard — normative specification
 
-**Version 1.0 · frozen 2026-07-28 · revision 1.0.3 (2026-12-19).** This is the frozen normative text
+**Version 1.0 · frozen 2026-07-28 · revision 1.0.4 (2026-12-20).** This is the frozen normative text
 of the Inkan standard: the anchor (§1), the code scheme (§2), the Seal v3 renderer (§3, §5), kinds
 (§4), and the fingerprint and canary formats (§7–§8) are locked. §0 states what "frozen" means:
 which results can never change, what a revision of this text may do, and how a new version is added
@@ -446,22 +446,22 @@ The grey value of a pixel is its sample for colour type 0 at bit depth 8; 0 for 
 
 A check on the role map, with no other implementation needed: drawing each pixel in the colour of its role in the palette class gives the colour seal, whose `rgb_sha256` is pinned by the Seal v3 vectors.
 
-**Worked example.** Light ground: the address of TV2 (`1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2`, kind `address`) draws palette class 3, whose ground colour is (254, 241, 250), luma 245.913, so it is a light-ground seal and nothing is inverted. Dark ground: the text `Inkan` with kind `generic` draws palette class 4, whose ground colour is (10, 7, 1), luma 7.213, a dark-ground seal, and every value is inverted at step 8. Six sample pixels of each, at canvas coordinates (x, y), with the grey level and mono value after polarity:
+**Worked example.** Light ground: the Inkan logo, the text `Inkan` with the default empty kind (G7), draws palette class 29, whose ground colour is (254, 242, 237), luma 245.018, so it is a light-ground seal and nothing is inverted. Dark ground: the text `BSV` with the default empty kind (G8) draws palette class 4, whose ground colour is (10, 7, 1), luma 7.213, a dark-ground seal, and every value is inverted at step 8. Six sample pixels of each, at canvas coordinates (x, y), with the grey level and mono value after polarity:
 
 | Seal | Pixel (x, y) | Role | Texture marks it? | `grey/v1` | `mono/v1` |
 |---|---|---|---|---|---|
-| TV2 address | (0, 0) | ground | no | 255 | 255 |
-| TV2 address | (98, 6) | accent1 | yes, (98 + 6) mod 4 = 0 | 170 | 0 |
-| TV2 address | (99, 6) | accent1 | no, (99 + 6) mod 4 = 1 | 170 | 255 |
-| TV2 address | (128, 28) | accent2 | yes, 128 mod 4 = 0, 28 mod 4 = 0 | 85 | 0 |
-| TV2 address | (139, 42) | accent3 | yes, solid | 0 | 0 |
-| TV2 address | (104, 76) | core | yes, solid | 0 | 0 |
-| `Inkan` generic | (0, 0) | ground | no | 0 (255 - 255) | 0 (255 - 255) |
-| `Inkan` generic | (98, 6) | accent1 | yes | 85 (255 - 170) | 255 (255 - 0) |
-| `Inkan` generic | (99, 6) | accent1 | no | 85 | 0 (255 - 255) |
-| `Inkan` generic | (128, 28) | accent2 | yes | 170 (255 - 85) | 255 |
-| `Inkan` generic | (112, 25) | accent3 | yes, solid | 255 (255 - 0) | 255 |
-| `Inkan` generic | (104, 76) | core | yes, solid | 255 | 255 |
+| `Inkan` (G7) | (0, 0) | ground | no | 255 | 255 |
+| `Inkan` (G7) | (98, 6) | accent1 | yes, (98 + 6) mod 4 = 0 | 170 | 0 |
+| `Inkan` (G7) | (99, 6) | accent1 | no, (99 + 6) mod 4 = 1 | 170 | 255 |
+| `Inkan` (G7) | (88, 28) | accent2 | yes, 88 mod 4 = 0, 28 mod 4 = 0 | 85 | 0 |
+| `Inkan` (G7) | (112, 25) | accent3 | yes, solid | 0 | 0 |
+| `Inkan` (G7) | (137, 86) | core | yes, solid | 0 | 0 |
+| `BSV` (G8) | (0, 0) | ground | no | 0 (255 - 255) | 0 (255 - 255) |
+| `BSV` (G8) | (98, 6) | accent1 | yes | 85 (255 - 170) | 255 (255 - 0) |
+| `BSV` (G8) | (99, 6) | accent1 | no | 85 | 0 (255 - 255) |
+| `BSV` (G8) | (128, 28) | accent2 | yes | 170 (255 - 85) | 255 |
+| `BSV` (G8) | (139, 42) | accent3 | yes, solid | 255 (255 - 0) | 255 |
+| `BSV` (G8) | (104, 76) | core | yes, solid | 255 | 255 |
 
 In the dark seal the texture pixels are the light tone on a dark ground: pixel (98, 6) is accent1 hatching and is marked, so in `mono/v1` it is 255 on a ground of 0. The accent1 pixel (99, 6) is not on the hatching line, so it is the ground tone, 0.
 
@@ -510,9 +510,9 @@ Second preimage means making a subject whose seal equals a given one; collision 
 - A `grey/v1` or `mono/v1` image MUST be verified against the grey string of the presentation the verifier was asked about, never against the colour seal and never with the presentation read from a tag (§6.2).
 - A `mono/v1` copy MUST NOT be drawn below one device dot per canvas pixel, resampled or dithered (§6.2).
 
-**Status and effect on the rest of this standard.** This section is a draft addition (revision 1.0.3, `SPEC-REVISIONS.md`) and is additive (§0, P4). No anchor, code, kind, tier, table, colour pixel, digest or existing vector changes; `test-vectors/seal-v3-tables.json` and its SHA-256 are untouched; `SEAL_VERSION` stays 3. A seal with no presentation named is the colour seal. The colour seal is the seal; these two presentations are a secondary option for surfaces that cannot show colour. A presentation name is fixed forever, like a version (§10).
+**Status and effect on the rest of this standard.** This section is a draft addition (revision 1.0.3; its worked example and vectors G7 and G8, revision 1.0.4; `SPEC-REVISIONS.md`) and is additive (§0, P4). No anchor, code, kind, tier, table, colour pixel, digest or existing vector changes; `test-vectors/seal-v3-tables.json` and its SHA-256 are untouched; `SEAL_VERSION` stays 3. A seal with no presentation named is the colour seal. The colour seal is the seal; these two presentations are a secondary option for surfaces that cannot show colour. A presentation name is fixed forever, like a version (§10).
 
-**Test vectors (TV9).** `test-vectors/grey-mono-vectors.json` pins five seals (G1 to G5) and one constructed case (G6), each with its code, palette class, polarity, the colour `rgb_sha256` (unchanged) and the `l8_sha256` of each presentation, and the pixel count of each role. A conforming implementation of this section reproduces every `l8_sha256`. This file is a draft: the reference package `inkan_standard` does not implement the presentations yet and its self-test does not read the file. The values were produced by a separate generator that takes the field draw, the cells and the region maps from the reference implementation and assigns each pixel its role. Drawing the same roles in the colours of each vector's palette class reproduces its pinned `rgb_sha256`, which checks the role map against the colour seal, and the dark-ground vectors check the polarity rule. The canonical PNGs decode back to the grey strings at scales 1 and 2. No other implementation of these presentations exists yet.
+**Test vectors (TV9).** `test-vectors/grey-mono-vectors.json` pins seven seals (G1 to G5, G7 and G8) and one constructed case (G6), each with its code, palette class, polarity, the colour `rgb_sha256` (unchanged) and the `l8_sha256` of each presentation, and the pixel count of each role. A conforming implementation of this section reproduces every `l8_sha256`. This file is a draft: the reference package `inkan_standard` does not implement the presentations yet and its self-test does not read the file. The values were produced by a separate generator that takes the field draw, the cells and the region maps from the reference implementation and assigns each pixel its role. Drawing the same roles in the colours of each vector's palette class reproduces its pinned `rgb_sha256`, which checks the role map against the colour seal, and the dark-ground vectors check the polarity rule. The canonical PNGs decode back to the grey strings at scales 1 and 2. No other implementation of these presentations exists yet.
 
 The `mono/v1` textures over `x, y = 0 … 3` (rows top to bottom, 1 = marked) on a light ground; a dark ground swaps the two tones:
 
